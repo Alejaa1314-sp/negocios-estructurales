@@ -315,42 +315,41 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   };
 
-  // 9. Copiar correo con fallback para apertura local (file://)
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const copyEmailLabel = document.getElementById("copyEmailLabel");
-  copyEmailBtn?.addEventListener("click", async () => {
-    const email = copyEmailBtn.getAttribute("data-email") || "";
-    const original = email;
-    let copied = false;
+  // 9. Apertura del correo de Recursos Humanos con fallback a Gmail web
+  const rrhhEmailBtn = document.getElementById("rrhhEmailBtn");
+  rrhhEmailBtn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const mailtoUrl = "mailto:fernanda.rrhnesas@gmail.com,marisolrubianorrhnesas@gmail.com,marianabustosrrhnesas@gmail.com,paulaaguilar.rrhnesas@gmail.com?subject=Consulta%20Recursos%20Humanos%20-%20NESAS";
+    const gmailWebUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=fernanda.rrhnesas@gmail.com,marisolrubianorrhnesas@gmail.com,marianabustosrrhnesas@gmail.com,paulaaguilar.rrhnesas@gmail.com&su=Consulta%20Recursos%20Humanos%20-%20NESAS";
+    let appOpened = false;
+    let fallbackTimer;
 
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(email);
-        copied = true;
-      } catch (_) {}
-    }
-    if (!copied) {
-      const temp = document.createElement("textarea");
-      temp.value = email;
-      temp.style.position = "fixed";
-      temp.style.opacity = "0";
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        copied = document.execCommand("copy");
-      } catch (_) {}
-      document.body.removeChild(temp);
-    }
+    const cleanup = () => {
+      window.removeEventListener("blur", markAppOpened);
+      window.removeEventListener("pagehide", markAppOpened);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      clearTimeout(fallbackTimer);
+    };
+    const markAppOpened = () => {
+      appOpened = true;
+      cleanup();
+    };
+    const handleVisibilityChange = () => {
+      if (document.hidden) markAppOpened();
+    };
 
-    if (copied) {
-      if (copyEmailLabel) copyEmailLabel.textContent = "¡Correo copiado!";
-      showToast("Correo copiado al portapapeles");
-      setTimeout(() => {
-        if (copyEmailLabel) copyEmailLabel.textContent = original;
-      }, 2200);
-    } else {
-      showToast(email);
-    }
+    window.addEventListener("blur", markAppOpened);
+    window.addEventListener("pagehide", markAppOpened);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.location.href = mailtoUrl;
+
+    fallbackTimer = setTimeout(() => {
+      cleanup();
+      if (!appOpened && !document.hidden && document.hasFocus()) {
+        const gmailWindow = window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+        if (gmailWindow === null) window.location.href = gmailWebUrl;
+      }
+    }, 1500);
   });
 
   // 10. Modal de Mapa Interactivo
