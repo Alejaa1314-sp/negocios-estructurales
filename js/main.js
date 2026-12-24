@@ -44,11 +44,13 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle?.setAttribute("aria-expanded", "false");
   };
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.classList.toggle("open", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
 
   mainNav?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
@@ -56,9 +58,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Resaltado activo en el menú al desplazarse
   const navLinks = Array.from(document.querySelectorAll(".main-nav .nav-link"));
-  const sections = navLinks
-    .map((l) => document.querySelector(l.getAttribute("href")))
-    .filter(Boolean);
+  const sections = navLinks.flatMap((link) => {
+    const href = link.getAttribute("href");
+    if (!href || !href.startsWith("#")) return [];
+    const section = document.querySelector(href);
+    return section ? [section] : [];
+  });
 
   if ("IntersectionObserver" in window && sections.length) {
     const navObserver = new IntersectionObserver(

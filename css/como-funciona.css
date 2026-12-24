@@ -1,0 +1,467 @@
+.cf-main {
+  overflow-x: clip;
+}
+
+.cf-hero {
+  padding: clamp(7rem, 11vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
+  background:
+    radial-gradient(circle at 50% 0, var(--accent-tint), transparent 48%),
+    var(--bg-page);
+}
+
+.cf-hero-inner,
+.cf-container {
+  max-width: 1120px;
+}
+
+.cf-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cf-badge {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--color-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cf-hero-title {
+  max-width: 900px;
+  margin: 1.25rem auto 1rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.cf-hero-subtitle {
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  text-wrap: pretty;
+}
+
+.cf-map-frame {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 80% 10%, var(--accent-tint), transparent 34%),
+    var(--bg-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.cf-route-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cf-map-route {
+  fill: none;
+  stroke: url("#cf-route-gradient");
+  stroke-dasharray: 8 9;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.cf-map-orbit {
+  fill: var(--accent-tint);
+  stroke: var(--border-strong);
+  stroke-width: 2;
+}
+
+.cf-map-node {
+  fill: var(--accent);
+  stroke: var(--bg-surface);
+  stroke-width: 5;
+}
+
+.cf-map-hub {
+  fill: var(--accent-tint);
+  stroke: var(--color-emphasis);
+  stroke-width: 3;
+}
+
+.cf-map-hub-core {
+  fill: var(--accent);
+}
+
+.cf-map-label,
+.cf-map-caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.cf-map-label {
+  fill: var(--text-primary);
+  font-size: 27px;
+}
+
+.cf-map-caption {
+  fill: var(--color-primary);
+  font-size: 20px;
+}
+
+.cf-section {
+  padding: clamp(3.75rem, 7vw, 5.75rem) 0;
+}
+
+.cf-section-head {
+  max-width: 780px;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.cf-section-head .cf-badge {
+  margin-bottom: 0.85rem;
+}
+
+.cf-section-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.cf-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cf-info-card,
+.cf-step-card,
+.cf-country-card {
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.cf-info-card {
+  padding: 1.35rem;
+}
+
+.cf-icon-box {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1.05rem;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.cf-info-card h3,
+.cf-step-card h3 {
+  margin-bottom: 0.55rem;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.cf-info-card p,
+.cf-step-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.cf-stage {
+  padding: clamp(3.75rem, 7vw, 5.5rem) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cf-stage-head {
+  margin-bottom: 2rem;
+}
+
+.cf-section-intro {
+  max-width: 680px;
+  margin: 0.85rem auto 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.cf-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cf-step-card {
+  padding: 1.4rem;
+}
+
+.cf-step-number {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--color-emphasis);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cf-country-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cf-country-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 24px;
+}
+
+.cf-country-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.cf-flag {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-surface);
+}
+
+.cf-country-heading-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.cf-country-heading-copy h3 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.cf-country-heading-copy h3 span {
+  color: var(--color-primary);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.cf-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cf-active-badge::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.cf-country-description {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.cf-country-points {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cf-country-points li {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-main);
+}
+
+.cf-country-points li span {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.cf-country-points li strong {
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cf-operational-base {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.5rem auto 0;
+  padding: 0.55rem 1rem 0.55rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.cf-operational-base .cf-flag {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+
+.cf-legal-note {
+  max-width: 880px;
+  margin: 1.35rem auto 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.cf-result-section {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+}
+
+.cf-result-card {
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 10%, var(--accent-tint), transparent 42%),
+    var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.cf-result-card .cf-badge {
+  margin-bottom: 1rem;
+}
+
+.cf-result-card p {
+  max-width: 720px;
+  margin: 1rem auto 1.6rem;
+  color: var(--text-secondary);
+}
+
+.cf-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cf-faq {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-alt);
+}
+
+.cf-faq-list {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+@media (max-width: 1000px) {
+  .cf-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cf-hero {
+    padding: 6.5rem 0 3.75rem;
+  }
+
+  .cf-pillars-grid,
+  .cf-steps-grid,
+  .cf-country-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-info-card,
+  .cf-step-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cf-map-frame {
+    padding: 0.75rem;
+  }
+
+  .cf-operational-base {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 0.8rem;
+  }
+
+  .cf-result-actions {
+    flex-direction: column;
+  }
+
+  .cf-result-actions .btn {
+    width: 100%;
+  }
+}

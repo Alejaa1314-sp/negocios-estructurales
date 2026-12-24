@@ -2,6 +2,14 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("nesas-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Negocios Estructurales</title>
   <meta name="description" content="Recuperación de cartera desde Bogotá, D.C., con campañas especializadas para México y España." />
@@ -19,7 +27,7 @@
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Barra de navegación mínima (máximo 4 opciones) -->
+  <!-- Navegación principal -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Ir al inicio de NESAS">
@@ -35,7 +43,8 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#quienes-somos" class="nav-link">Nosotros</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="como-funciona.html" class="nav-link">¿Cómo operamos?</a>
         <a href="#servicios" class="nav-link">Servicios</a>
         <a href="#faq" class="nav-link">Preguntas frecuentes</a>
       </nav>
@@ -91,7 +100,7 @@
 
     <!-- 2. "Quiénes somos": carrusel, cifras animadas y Flip Cards -->
     <section class="section section-alt" id="quienes-somos">
-      <div class="about-split">
+      <div class="about-split" id="nosotros">
         <header class="about-intro section-head" data-reveal="fade-left">
           <span class="section-kicker" data-reveal="clip-up">Quiénes somos</span>
           <h2 class="section-title" data-reveal="rise-blur">Respaldo real en pocas palabras</h2>
@@ -400,106 +409,22 @@
       </div>
     </section>
 
-    <!-- 4. Campañas internacionales -->
-    <section class="section section-alt campaigns-section" id="campanas">
-      <div class="container">
-        <header class="section-head campaigns-head">
-          <span class="section-kicker" data-reveal="clip-up">Alcance internacional</span>
-          <h2 class="section-title" data-reveal="rise-blur">Operación especializada en dos mercados clave</h2>
-        </header>
-
-        <div class="campaign-grid">
-          <article class="campaign-card" data-reveal="fade-left">
-            <div class="campaign-card-heading">
-              <span class="campaign-country-code" aria-hidden="true">MX</span>
-              <span class="campaign-region">Latinoamérica</span>
-            </div>
-            <h3>México</h3>
-            <p>Recuperación de cartera ordenada y clara para entidades financieras y prestamistas en México.</p>
-            <ul class="campaign-chips" aria-label="Características de la operación en México">
-              <li>Horarios locales</li>
-              <li>Trato cercano y claro</li>
-              <li>Protección de datos</li>
-            </ul>
-          </article>
-
-          <article class="campaign-card" data-reveal="fade-right">
-            <div class="campaign-card-heading">
-              <span class="campaign-country-code" aria-hidden="true">ES</span>
-              <span class="campaign-region">Europa</span>
-            </div>
-            <h3>España</h3>
-            <p>Normalización crediticia con estándares formales y alineada con la normativa europea y española vigente.</p>
-            <ul class="campaign-chips" aria-label="Características de la operación en España">
-              <li>Huso horario de España</li>
-              <li>Comunicación formal</li>
-              <li>Rigor normativo</li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="campaign-note" data-reveal="rise-blur">Todas las gestiones se ejecutan exclusivamente conforme a las políticas de cada entidad financiera y la legislación aplicable en cada jurisdicción.</p>
-      </div>
-    </section>
-
-    <!-- 5. "Así trabajamos" (Línea de tiempo visual horizontal) -->
+    <!-- 4. Puente informativo al proceso completo -->
     <section class="section section-alt" id="proceso">
       <div class="container">
         <header class="section-head">
           <span class="section-kicker" data-reveal="clip-up">Así trabajamos</span>
-          <h2 class="section-title" data-reveal="rise-blur">Un proceso claro y estructurado</h2>
+          <h2 class="section-title" data-reveal="rise-blur">Una ruta clara para cada obligación</h2>
         </header>
 
-        <ol class="timeline">
-          <li class="timeline-step" data-reveal="fade-left">
-            <div class="step-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"></path>
-              </svg>
-            </div>
-            <span class="step-num">Paso 01</span>
-            <h3>Identificamos</h3>
-            <p>Reconocemos el contexto y las características de cada gestión.</p>
-          </li>
-
-          <li class="timeline-step" data-reveal="fade-right">
-            <div class="step-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M21 21l-4.35-4.35"></path>
-              </svg>
-            </div>
-            <span class="step-num">Paso 02</span>
-            <h3>Evaluamos</h3>
-            <p>Revisamos la información con criterios de reserva y claridad.</p>
-          </li>
-
-          <li class="timeline-step" data-reveal="fade-left">
-            <div class="step-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"></path>
-              </svg>
-            </div>
-            <span class="step-num">Paso 03</span>
-            <h3>Proponemos</h3>
-            <p>Definimos alternativas viables según cada situación.</p>
-          </li>
-
-          <li class="timeline-step" data-reveal="fade-right">
-            <div class="step-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6L9 17l-5-5"></path>
-              </svg>
-            </div>
-            <span class="step-num">Paso 04</span>
-            <h3>Solucionamos</h3>
-            <p>Realizamos seguimiento ordenado a cada etapa del proceso.</p>
-          </li>
-        </ol>
+        <div class="process-bridge" data-reveal="zoom-soft">
+          <p>Desde Bogotá coordinamos una gestión ordenada y transparente, adaptada a las políticas de cada entidad y a las normas de México y España.</p>
+          <a class="btn btn-primary" href="como-funciona.html">Ver cómo operamos ›</a>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Preguntas frecuentes (Acordeón fluido) -->
+    <!-- 5. Preguntas frecuentes (Acordeón fluido) -->
     <section class="section" id="faq">
       <div class="container faq-wrap">
         <header class="section-head">
@@ -606,6 +531,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
