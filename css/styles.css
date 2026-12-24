@@ -405,7 +405,7 @@ a {
   overflow: hidden;
   background-image:
     linear-gradient(135deg, var(--hero-overlay-start), var(--hero-overlay-end)),
-    url("../img/hero-nesas.webp"),
+    url("../img/arquitectura%20bogota.png"),
     linear-gradient(135deg, var(--bg-page), var(--bg-alt));
   background-size: cover;
   background-position: center;
