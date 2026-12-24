@@ -136,7 +136,187 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach(animateCounter);
   }
 
-  // 5. Tarjetas giratorias (soporte clic/táctil y teclado)
+  // 5. Carrusel institucional
+  const aboutCarousel = document.getElementById("aboutCarousel");
+  if (aboutCarousel) {
+    const slides = Array.from(aboutCarousel.querySelectorAll(".about-slide"));
+    const indicators = Array.from(
+      aboutCarousel.querySelectorAll(".about-carousel-indicator")
+    );
+    const previousButton = aboutCarousel.querySelector(".about-carousel-previous");
+    const nextButton = aboutCarousel.querySelector(".about-carousel-next");
+
+    if (
+      slides.length &&
+      indicators.length === slides.length &&
+      previousButton &&
+      nextButton
+    ) {
+      const interval = 5000;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const pauseReasons = new Set();
+      let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
+      let remainingTime = interval;
+      let timerId = null;
+      let timerStartedAt = 0;
+      let touchStartX = null;
+
+      if (activeIndex < 0) activeIndex = 0;
+      if (reducedMotion.matches) pauseReasons.add("reduced-motion");
+      if (document.hidden) pauseReasons.add("visibility");
+
+      const isPaused = () => pauseReasons.size > 0;
+
+      const syncSlides = () => {
+        slides.forEach((slide, index) => {
+          const active = index === activeIndex;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", String(!active));
+          indicators[index].classList.toggle("is-active", active);
+          indicators[index].setAttribute("aria-pressed", String(active));
+        });
+      };
+
+      const startTimer = () => {
+        if (isPaused() || timerId !== null) return;
+        aboutCarousel.classList.remove("is-paused");
+        timerStartedAt = performance.now();
+        timerId = window.setTimeout(() => {
+          timerId = null;
+          showSlide(activeIndex + 1);
+        }, remainingTime);
+      };
+
+      const restartProgress = () => {
+        indicators.forEach((indicator) => {
+          indicator.classList.remove("is-animating");
+          const progress = indicator.querySelector(".about-carousel-progress");
+          if (progress) progress.style.animationDuration = "";
+        });
+
+        const activeProgress = indicators[activeIndex].querySelector(
+          ".about-carousel-progress"
+        );
+        if (activeProgress) {
+          activeProgress.style.animationDuration = `${interval}ms`;
+          void activeProgress.offsetWidth;
+          indicators[activeIndex].classList.add("is-animating");
+        }
+        aboutCarousel.classList.toggle("is-paused", isPaused());
+      };
+
+      const resetTimer = () => {
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+        }
+        remainingTime = interval;
+        restartProgress();
+        startTimer();
+      };
+
+      const showSlide = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+        syncSlides();
+        resetTimer();
+      };
+
+      const pauseFor = (reason) => {
+        if (pauseReasons.has(reason)) return;
+        const wasPaused = isPaused();
+        pauseReasons.add(reason);
+        if (wasPaused) return;
+
+        aboutCarousel.classList.add("is-paused");
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+          remainingTime = Math.max(
+            0,
+            remainingTime - (performance.now() - timerStartedAt)
+          );
+        }
+      };
+
+      const resumeFrom = (reason) => {
+        pauseReasons.delete(reason);
+        if (!isPaused()) {
+          aboutCarousel.classList.remove("is-paused");
+          startTimer();
+        }
+      };
+
+      previousButton.addEventListener("click", () => showSlide(activeIndex - 1));
+      nextButton.addEventListener("click", () => showSlide(activeIndex + 1));
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => showSlide(index));
+      });
+
+      aboutCarousel.addEventListener("mouseenter", () => pauseFor("pointer"));
+      aboutCarousel.addEventListener("mouseleave", () => resumeFrom("pointer"));
+      aboutCarousel.addEventListener("focusin", () => pauseFor("focus"));
+      aboutCarousel.addEventListener("focusout", (event) => {
+        if (!aboutCarousel.contains(event.relatedTarget)) resumeFrom("focus");
+      });
+      aboutCarousel.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          showSlide(activeIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          showSlide(activeIndex + 1);
+        }
+      });
+
+      aboutCarousel.addEventListener(
+        "touchstart",
+        (event) => {
+          touchStartX = event.changedTouches[0]?.clientX ?? null;
+          pauseFor("touch");
+        },
+        { passive: true }
+      );
+      aboutCarousel.addEventListener(
+        "touchend",
+        (event) => {
+          const touchEndX = event.changedTouches[0]?.clientX;
+          if (touchStartX !== null && touchEndX !== undefined) {
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) > 45) {
+              showSlide(activeIndex + (swipeDistance < 0 ? 1 : -1));
+            }
+          }
+          touchStartX = null;
+          resumeFrom("touch");
+        },
+        { passive: true }
+      );
+      aboutCarousel.addEventListener("touchcancel", () => {
+        touchStartX = null;
+        resumeFrom("touch");
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pauseFor("visibility");
+        else resumeFrom("visibility");
+      });
+
+      const handleReducedMotionChange = (event) => {
+        if (event.matches) pauseFor("reduced-motion");
+        else resumeFrom("reduced-motion");
+      };
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener("change", handleReducedMotionChange);
+      } else {
+        reducedMotion.addListener(handleReducedMotionChange);
+      }
+
+      syncSlides();
+      resetTimer();
+    }
+  }
+
+  // 6. Tarjetas giratorias (soporte clic/táctil y teclado)
   document.querySelectorAll(".flip-card").forEach((card) => {
     const toggleFlip = () => {
       const flipped = card.classList.toggle("is-flipped");
@@ -151,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Servicios: Tabs + Modal de detalle bajo demanda
+  // 7. Servicios: Tabs + Modal de detalle bajo demanda
   const serviceDetails = {
     preventiva: {
       tag: "Cobranza",
@@ -272,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === serviceModal) closeModal(serviceModal);
   });
 
-  // 7. Acordeón de Preguntas Frecuentes
+  // 8. Acordeón de Preguntas Frecuentes
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     const trigger = item.querySelector(".faq-trigger");

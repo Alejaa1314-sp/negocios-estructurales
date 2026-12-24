@@ -611,71 +611,204 @@ a {
   font-size: 1rem;
 }
 
-.institutional-layout {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: 3.5rem;
+.about-carousel {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto 3.5rem;
+  outline: none;
+  touch-action: pan-y;
 }
 
-.institutional-row {
+.about-carousel:focus-visible .about-carousel-slides {
+  box-shadow: 0 0 0 3px var(--accent-tint), var(--shadow-md);
+}
+
+.about-carousel-slides {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.about-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-xl);
-  background: var(--surface-sheen), var(--bg-surface);
-  box-shadow: var(--shadow-sm);
+  border-radius: 28px;
+  background: var(--bg-surface);
+  opacity: 0;
+  transform: translateX(1.25rem);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    visibility 0s linear 0.65s;
 }
 
-.institutional-row-reverse .institutional-copy {
-  order: 2;
+.about-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 
-.institutional-row-reverse .institutional-image {
+.about-slide-copy {
   order: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 4.5rem);
 }
 
-.institutional-copy h3 {
-  margin-bottom: 0.65rem;
+.about-slide-copy .section-kicker {
+  margin-bottom: 0.7rem;
+}
+
+.about-slide-copy h3 {
+  margin-bottom: 0.8rem;
   color: var(--color-primary);
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
 }
 
-.institutional-copy p {
+.about-slide-copy p {
   max-width: 52ch;
   color: var(--text-secondary);
 }
 
-.institutional-copy .section-kicker {
-  margin-bottom: 0.45rem;
-}
-
-.institutional-image {
-  aspect-ratio: 3 / 2;
+.about-slide-image {
+  order: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 340px;
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  background:
-    linear-gradient(135deg, transparent 49.7%, var(--grid-line) 50%, transparent 50.3%),
-    linear-gradient(45deg, transparent 49.7%, var(--grid-line) 50%, transparent 50.3%),
-    linear-gradient(135deg, var(--bg-alt), var(--accent-tint));
-  background-size: 34px 34px, 34px 34px, auto;
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, var(--bg-alt), var(--accent-tint));
 }
 
-.institutional-image img {
+.about-slide-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg-surface) 0%, transparent 48%);
+  content: "";
+  pointer-events: none;
+}
+
+.about-slide-reverse .about-slide-copy {
+  order: 2;
+}
+
+.about-slide-reverse .about-slide-image {
+  order: 1;
+}
+
+.about-slide-reverse .about-slide-image::after {
+  background: linear-gradient(270deg, var(--bg-surface) 0%, transparent 48%);
+}
+
+.about-slide-image img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 340px;
   object-fit: cover;
   filter: saturate(0.65) contrast(0.98);
 }
 
-.institutional-image img.image-unavailable {
-  display: none;
+[data-theme="dark"] .about-slide-image img {
+  filter: brightness(0.82) contrast(1.04) saturate(0.85);
+}
+
+.about-carousel-control {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(59, 91, 126, 0.2);
+  border-radius: 50%;
+  background: rgba(244, 247, 250, 0.82);
+  color: #1E293B;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color var(--transition), transform var(--transition);
+  backdrop-filter: blur(8px);
+}
+
+.about-carousel-control:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.about-carousel-previous {
+  left: 1rem;
+}
+
+.about-carousel-next {
+  right: 1rem;
+}
+
+[data-theme="dark"] .about-carousel-control {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(21, 32, 51, 0.88);
+  color: var(--text-primary);
+}
+
+.about-carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  padding-top: 1.1rem;
+}
+
+.about-carousel-indicator {
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.about-carousel-indicator.is-active {
+  width: 64px;
+  background: var(--accent-tint);
+}
+
+.about-carousel-progress {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.about-carousel-indicator.is-animating .about-carousel-progress {
+  animation: aboutCarouselProgress 5s linear forwards;
+}
+
+.about-carousel.is-paused .about-carousel-indicator.is-animating .about-carousel-progress {
+  animation-play-state: paused;
+}
+
+@keyframes aboutCarouselProgress {
+  to { width: 100%; }
 }
 
 .visual-media {
@@ -1390,13 +1523,34 @@ a {
     width: 100%;
   }
 
-  .institutional-row {
+  .about-slide {
     grid-template-columns: 1fr;
   }
 
-  .institutional-row-reverse .institutional-copy,
-  .institutional-row-reverse .institutional-image {
-    order: initial;
+  .about-slide-copy,
+  .about-slide-reverse .about-slide-copy {
+    order: 2;
+    padding: 1.7rem 1.4rem 2rem;
+  }
+
+  .about-slide-image,
+  .about-slide-reverse .about-slide-image {
+    order: 1;
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .about-slide-image img {
+    min-height: 100%;
+  }
+
+  .about-slide-image::after,
+  .about-slide-reverse .about-slide-image::after {
+    background: linear-gradient(180deg, transparent 45%, var(--bg-surface) 100%);
+  }
+
+  .about-carousel-control {
+    top: 110px;
   }
 
   .brand-sub {
