@@ -121,7 +121,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const aboutCarousel = document.getElementById("aboutCarousel");
   if (aboutCarousel) {
     const slides = Array.from(aboutCarousel.querySelectorAll(".about-slide"));
-    const indicators = Array.from(
+    const indicatorContainer = aboutCarousel.querySelector(".about-carousel-indicators");
+    let indicators = Array.from(
       aboutCarousel.querySelectorAll(".about-carousel-indicator")
     );
     const previousButton = aboutCarousel.querySelector(".about-carousel-previous");
@@ -129,10 +130,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (
       slides.length &&
-      indicators.length === slides.length &&
+      indicatorContainer &&
       previousButton &&
       nextButton
     ) {
+      while (indicators.length > slides.length) {
+        indicators.pop().remove();
+      }
+      while (indicators.length < slides.length) {
+        const indicator = document.createElement("button");
+        indicator.type = "button";
+        indicator.className = "about-carousel-indicator";
+        const progress = document.createElement("span");
+        progress.className = "about-carousel-progress";
+        progress.setAttribute("aria-hidden", "true");
+        indicator.append(progress);
+        indicatorContainer.append(indicator);
+        indicators.push(indicator);
+      }
+
       const interval = 5000;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const pauseReasons = new Set();
@@ -151,8 +167,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const syncSlides = () => {
         slides.forEach((slide, index) => {
           const active = index === activeIndex;
+          const title = slide.querySelector(".about-slide-copy h3")?.textContent.trim()
+            || "Información";
           slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-label", `${index + 1} de ${slides.length}`);
           slide.setAttribute("aria-hidden", String(!active));
+          indicators[index].setAttribute(
+            "aria-label",
+            `Mostrar diapositiva ${index + 1}: ${title}`
+          );
           indicators[index].classList.toggle("is-active", active);
           indicators[index].setAttribute("aria-pressed", String(active));
         });
