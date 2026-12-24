@@ -185,79 +185,85 @@
 
       <div class="container">
         <!-- Contadores animados -->
-        <div class="stats-grid reveal">
-          <div class="stat-card">
+        <div class="kpi-strip reveal">
+          <div class="kpi-item">
             <span class="stat-value" data-target="3" data-prefix="+" data-suffix="">+0</span>
             <span class="stat-label">Años de trayectoria</span>
           </div>
-          <div class="stat-card">
+          <div class="kpi-item">
             <span class="stat-value" data-target="5" data-prefix="" data-suffix="">0</span>
             <span class="stat-label">Líneas especializadas</span>
           </div>
-          <div class="stat-card">
+          <div class="kpi-item">
             <span class="stat-value" data-target="100" data-prefix="" data-suffix="%">0%</span>
             <span class="stat-label">Comprometidos contigo</span>
           </div>
         </div>
 
         <!-- 3 Tarjetas giratorias (Misión, Visión, Valores) -->
-        <div class="flip-grid reveal">
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Misión — tocar o pasar el cursor para girar">
-            <div class="flip-card-inner">
-              <div class="flip-face flip-front">
-                <span class="flip-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
-                  </svg>
-                </span>
-                <h3>Misión</h3>
-                <span class="flip-hint">Toca o pasa el cursor</span>
+        <div class="flip-grid">
+          <div class="flip-card-wrap reveal">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Misión — tocar o pasar el cursor para girar">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="flip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                    </svg>
+                  </span>
+                  <h3>Misión</h3>
+                  <span class="flip-hint">Toca o pasa el cursor</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <span class="flip-back-label">Misión</span>
+                  <p>Facilitar acuerdos de cartera claros y empáticos que generen valor para empresas y personas.</p>
+                </div>
               </div>
-              <div class="flip-face flip-back">
-                <span class="flip-back-label">Misión</span>
-                <p>Facilitar acuerdos de cartera claros y empáticos que generen valor para empresas y personas.</p>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Visión — tocar o pasar el cursor para girar">
-            <div class="flip-card-inner">
-              <div class="flip-face flip-front">
-                <span class="flip-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                </span>
-                <h3>Visión</h3>
-                <span class="flip-hint">Toca o pasa el cursor</span>
+          <div class="flip-card-wrap reveal">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Visión — tocar o pasar el cursor para girar">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="flip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </span>
+                  <h3>Visión</h3>
+                  <span class="flip-hint">Toca o pasa el cursor</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <span class="flip-back-label">Visión</span>
+                  <p>Ser referentes en gestión de call center humano, ágil y digitalmente cercano en Colombia.</p>
+                </div>
               </div>
-              <div class="flip-face flip-back">
-                <span class="flip-back-label">Visión</span>
-                <p>Ser referentes en gestión de call center humano, ágil y digitalmente cercano en Colombia.</p>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Valores — tocar o pasar el cursor para girar">
-            <div class="flip-card-inner">
-              <div class="flip-face flip-front">
-                <span class="flip-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 21s-7-4.4-9.2-8.8C1.2 8.9 3.3 5.5 6.8 5.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.5 0 5.6 3.4 4 6.7C19 16.6 12 21 12 21z"></path>
-                  </svg>
-                </span>
-                <h3>Valores</h3>
-                <span class="flip-hint">Toca o pasa el cursor</span>
+          <div class="flip-card-wrap reveal">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Valores — tocar o pasar el cursor para girar">
+              <div class="flip-card-inner">
+                <div class="flip-face flip-front">
+                  <span class="flip-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-7-4.4-9.2-8.8C1.2 8.9 3.3 5.5 6.8 5.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.5 0 5.6 3.4 4 6.7C19 16.6 12 21 12 21z"></path>
+                    </svg>
+                  </span>
+                  <h3>Valores</h3>
+                  <span class="flip-hint">Toca o pasa el cursor</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <span class="flip-back-label">Valores</span>
+                  <p>Respeto, transparencia, confidencialidad y agilidad en cada conversación que iniciamos.</p>
+                </div>
               </div>
-              <div class="flip-face flip-back">
-                <span class="flip-back-label">Valores</span>
-                <p>Respeto, transparencia, confidencialidad y agilidad en cada conversación que iniciamos.</p>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
