@@ -312,10 +312,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Servicios: Tabs + Modal de detalle bajo demanda
+  // 6. Servicios: carrusel, filtros y modal de detalle bajo demanda
   const serviceDetails = {
     preventiva: {
-      tag: "Cobranza",
+      tag: "Cartera",
       title: "Cobranza Preventiva",
       desc: "Recordatorios oportunos y respetuosos antes de cada vencimiento para cuidar tus cuentas sin estrés.",
       bullets: [
@@ -325,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     administrativa: {
-      tag: "Cobranza",
+      tag: "Cartera",
       title: "Cobranza Administrativa",
       desc: "Gestión organizada de saldos, fechas de corte, abonos y soportes de pago.",
       bullets: [
@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
     acuerdos: {
-      tag: "Cobranza",
+      tag: "Cartera",
       title: "Acuerdos de Pago",
       desc: "Construimos alternativas flexibles y realistas ajustadas a las posibilidades de cada persona.",
       bullets: [
@@ -366,27 +366,87 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const serviceCards = document.querySelectorAll(".service-card");
+  const serviceSection = document.getElementById("servicios");
+  const servicesTrack = document.getElementById("servicesTrack");
+  const servicesGrid = document.getElementById("servicesGrid");
+  const servicesViewport = document.getElementById("servicesViewport");
+  const serviceCards = Array.from(servicesGrid?.querySelectorAll(".service-card") || []);
+  const serviceFilters = serviceSection?.querySelector(".service-filters");
+  const filterButtons = Array.from(serviceFilters?.querySelectorAll(".service-filter") || []);
+  const servicesViewToggle = document.getElementById("servicesViewToggle");
+  const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+  const syncServiceClones = () => {
+    if (!servicesGrid || !servicesTrack) return;
+    servicesTrack.querySelector(".services-group.is-clone")?.remove();
+    servicesTrack.classList.remove("is-looping");
+    servicesViewport?.classList.remove("is-looping");
+    if (reducedMotionPreference.matches) return;
 
-      const filter = btn.getAttribute("data-filter");
-      serviceCards.forEach((card) => {
-        const match = filter === "all" || card.getAttribute("data-category") === filter;
-        card.classList.toggle("is-hidden", !match);
-        if (match) {
-          card.classList.add("is-visible", "is-settled");
-        }
-      });
+    const cloneGroup = servicesGrid.cloneNode(true);
+    cloneGroup.removeAttribute("id");
+    cloneGroup.classList.add("is-clone");
+    cloneGroup.setAttribute("aria-hidden", "true");
+    cloneGroup.querySelectorAll(".service-card").forEach((card) => {
+      card.classList.add("is-clone");
+      card.classList.remove("is-hidden");
+      card.setAttribute("aria-hidden", "true");
+      card.setAttribute("tabindex", "-1");
     });
+    servicesTrack.appendChild(cloneGroup);
+    servicesTrack.classList.add("is-looping");
+    servicesViewport?.classList.add("is-looping");
+  };
+
+  syncServiceClones();
+  if (reducedMotionPreference.addEventListener) {
+    reducedMotionPreference.addEventListener("change", syncServiceClones);
+  } else {
+    reducedMotionPreference.addListener(syncServiceClones);
+  }
+
+  servicesViewport?.addEventListener("touchstart", () => {
+    servicesViewport.classList.add("is-touching");
+  }, { passive: true });
+  ["touchend", "touchcancel"].forEach((eventName) => {
+    servicesViewport?.addEventListener(eventName, () => {
+      servicesViewport.classList.remove("is-touching");
+    }, { passive: true });
+  });
+
+  const filterServiceCards = (filter) => {
+    filterButtons.forEach((button) => {
+      const isActive = button.getAttribute("data-filter") === filter;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+    serviceCards.forEach((card) => {
+      card.classList.toggle(
+        "is-hidden",
+        filter !== "all" && card.getAttribute("data-category") !== filter
+      );
+    });
+  };
+
+  serviceFilters?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest(".service-filter");
+    if (!button || !serviceFilters.contains(button)) return;
+    filterServiceCards(button.getAttribute("data-filter") || "all");
+  });
+
+  servicesViewToggle?.addEventListener("click", () => {
+    if (!serviceSection || !servicesViewToggle) return;
+    const isExpanded = serviceSection.classList.toggle("is-expanded");
+    servicesViewToggle.setAttribute("aria-expanded", String(isExpanded));
+    servicesViewToggle.textContent = isExpanded
+      ? "‹ Volver al carrusel"
+      : "Ver todas las soluciones ›";
+    if (!isExpanded) {
+      filterServiceCards("all");
+      if (servicesViewport) servicesViewport.scrollLeft = 0;
+    }
   });
 
   const serviceModal = document.getElementById("serviceModal");
@@ -411,23 +471,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  serviceCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const key = card.getAttribute("data-service");
-      const data = serviceDetails[key];
-      if (!data) return;
+  servicesTrack?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const card = target.closest(".service-card");
+    if (!card || card.classList.contains("is-clone") || !servicesGrid?.contains(card)) return;
 
-      serviceModalTag.textContent = data.tag;
-      serviceModalTitle.textContent = data.title;
-      serviceModalDesc.textContent = data.desc;
-      serviceModalBullets.innerHTML = "";
-      data.bullets.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        serviceModalBullets.appendChild(li);
-      });
-      openModal(serviceModal);
+    const key = card.getAttribute("data-service");
+    const data = key ? serviceDetails[key] : null;
+    if (!data) return;
+
+    serviceModalTag.textContent = data.tag;
+    serviceModalTitle.textContent = data.title;
+    serviceModalDesc.textContent = data.desc;
+    serviceModalBullets.innerHTML = "";
+    data.bullets.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      serviceModalBullets.appendChild(li);
     });
+    openModal(serviceModal);
   });
 
   closeServiceModal?.addEventListener("click", () => closeModal(serviceModal));
