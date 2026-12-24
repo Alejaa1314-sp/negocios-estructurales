@@ -47,7 +47,10 @@
   --hero-glow-1: rgba(6, 182, 212, 0.15);
   --hero-glow-2: rgba(59, 91, 126, 0.13);
   --grid-line: rgba(59, 91, 126, 0.055);
-  --flip-spotlight: rgba(6, 182, 212, 0.12);
+  --fan-glow-cyan: #06B6D4;
+  --fan-glow-blue: #1E40AF;
+  --fan-card-shadow: 0 10px 26px rgba(30, 64, 175, 0.14);
+  --fan-card-shadow-hover: 0 16px 34px rgba(6, 182, 212, 0.28);
 
   --watermark-color: rgba(59, 91, 126, 0.075);
   --watermark-stroke: rgba(59, 91, 126, 0.13);
@@ -107,7 +110,10 @@
   --hero-glow-1: rgba(34, 211, 238, 0.13);
   --hero-glow-2: rgba(96, 165, 250, 0.16);
   --grid-line: rgba(148, 163, 184, 0.05);
-  --flip-spotlight: rgba(34, 211, 238, 0.14);
+  --fan-glow-cyan: #22D3EE;
+  --fan-glow-blue: #60A5FA;
+  --fan-card-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+  --fan-card-shadow-hover: 0 0 36px rgba(34, 211, 238, 0.42);
 
   --watermark-color: rgba(96, 165, 250, 0.045);
   --watermark-stroke: rgba(148, 163, 184, 0.14);
@@ -938,72 +944,52 @@ a {
   color: var(--text-secondary);
 }
 
-/* Flip cards */
-.flip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+/* Flip cards con disposición en abanico */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
-.flip-card-wrap {
+@keyframes borderSpin {
+  to { --glow-angle: 360deg; }
+}
+
+.fan-deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem 2.5rem;
+}
+
+.fan-card {
   position: relative;
+  z-index: 1;
+  flex: 1 1 360px;
   min-width: 0;
-  border-radius: var(--radius-xl);
+  max-width: 360px;
+  margin: 0 -14px;
+  border-radius: 24px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
 }
 
-.flip-card-wrap::before,
-.flip-card-wrap::after {
-  position: absolute;
-  z-index: 2;
-  content: "";
-  pointer-events: none;
-}
-
-.flip-card-wrap::before {
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--flip-spotlight),
-    transparent 72%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.flip-card-wrap::after {
-  top: 0;
-  right: 16%;
-  left: 16%;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-primary), var(--accent));
-  opacity: 0.35;
-  transform: scaleX(0.75);
-  transition: opacity var(--transition), transform var(--transition);
-}
-
-.flip-card-wrap:nth-child(1).is-visible {
+.fan-card:nth-child(1) .flip-card.reveal.is-visible {
   transition-delay: 0ms;
 }
 
-.flip-card-wrap:nth-child(2).is-visible {
+.fan-card:nth-child(2) .flip-card.reveal.is-visible {
   transition-delay: 120ms;
 }
 
-.flip-card-wrap:nth-child(3).is-visible {
+.fan-card:nth-child(3) .flip-card.reveal.is-visible {
   transition-delay: 240ms;
-}
-
-.flip-card-wrap:focus-within::after {
-  opacity: 1;
-  transform: scaleX(1);
 }
 
 .flip-card {
   position: relative;
-  perspective: 1200px;
+  width: 100%;
   height: 230px;
+  perspective: 1200px;
   cursor: pointer;
   outline: none;
 }
@@ -1025,93 +1011,84 @@ a {
   transform: rotateY(180deg);
 }
 
-@media (min-width: 992px) {
-  .flip-card-wrap:nth-child(2) {
-    margin-top: -14px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .kpi-item:hover {
-    background: var(--accent-tint);
-  }
-
-  .kpi-item:hover::before {
-    transform: scaleX(1);
-  }
-
-  .kpi-item:hover .stat-value {
-    transform: scale(1.06);
-  }
-
-  .flip-card-wrap.is-visible:hover {
-    transform: translateY(-6px);
-    transition-delay: 0ms;
-  }
-
-  .flip-card-wrap:hover::after {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  .flip-card-wrap.is-visible:hover::before {
-    opacity: 1;
-  }
-
-  .flip-card:hover .flip-card-inner {
-    transform: rotateY(180deg);
-  }
-}
-
-@media (hover: none) {
-  .flip-card-wrap::before {
-    display: none;
-  }
-}
-
 .flip-face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: var(--radius-xl);
-  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  padding: 2rem 1.75rem;
   border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  border-radius: 24px;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: var(--fan-card-shadow);
 }
 
-.flip-front {
+.flip-card-front,
+.flip-card-back {
   background: var(--surface-sheen), var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.flip-card-front::before,
+.flip-card-back::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    transparent 0deg,
+    var(--fan-glow-cyan) 72deg,
+    var(--fan-glow-blue) 142deg,
+    transparent 205deg 360deg
+  );
+  content: "";
+  pointer-events: none;
+  animation: borderSpin 5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.fan-card:nth-child(2) .flip-card-front::before,
+.fan-card:nth-child(2) .flip-card-back::before {
+  animation-delay: -1.67s;
+}
+
+.fan-card:nth-child(3) .flip-card-front::before,
+.fan-card:nth-child(3) .flip-card-back::before {
+  animation-delay: -3.33s;
 }
 
 .flip-icon {
   width: 58px;
   height: 58px;
-  border-radius: 18px;
-  background: var(--accent-tint);
-  color: var(--accent-icon);
   display: grid;
   place-items: center;
   margin-bottom: 1rem;
+  border-radius: 18px;
+  background: var(--accent-tint);
+  color: var(--accent-icon);
   animation: flipIconFloat 4.2s ease-in-out infinite;
 }
 
-.flip-card-wrap:nth-child(1) .flip-icon {
+.fan-card:nth-child(1) .flip-icon {
   animation-duration: 4.1s;
   animation-delay: 0s;
 }
 
-.flip-card-wrap:nth-child(2) .flip-icon {
+.fan-card:nth-child(2) .flip-icon {
   animation-duration: 3.8s;
   animation-delay: -1.1s;
 }
 
-.flip-card-wrap:nth-child(3) .flip-icon {
+.fan-card:nth-child(3) .flip-icon {
   animation-duration: 4.4s;
   animation-delay: -2.2s;
 }
@@ -1121,7 +1098,7 @@ a {
   50% { transform: translateY(-4px); }
 }
 
-.flip-front h3 {
+.flip-card-front h3 {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
@@ -1133,11 +1110,8 @@ a {
   color: var(--text-muted);
 }
 
-.flip-back {
+.flip-card-back {
   transform: rotateY(180deg);
-  background: var(--accent-gradient);
-  color: var(--accent-text);
-  border-color: transparent;
 }
 
 .flip-back-label {
@@ -1149,11 +1123,72 @@ a {
   margin-bottom: 0.6rem;
 }
 
-.flip-back p {
+.flip-card-back p {
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.45;
   max-width: 26ch;
+}
+
+@media (min-width: 992px) {
+  .fan-card:nth-child(1) {
+    transform: rotate(-7deg) translateY(20px);
+    z-index: 1;
+  }
+
+  .fan-card:nth-child(2) {
+    transform: rotate(0deg) translateY(-10px);
+    z-index: 2;
+  }
+
+  .fan-card:nth-child(3) {
+    transform: rotate(7deg) translateY(20px);
+    z-index: 1;
+  }
+}
+
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .fan-card:hover,
+  .fan-card:focus-within {
+    transform: rotate(0deg) translateY(-22px) scale(1.04);
+    z-index: 20;
+  }
+
+  .fan-card:hover .flip-face {
+    box-shadow: var(--fan-card-shadow-hover);
+  }
+
+  .fan-card:hover + .fan-card,
+  .fan-card:focus-within + .fan-card {
+    transform: translateX(18px) rotate(10deg);
+  }
+
+  .fan-card:has(+ .fan-card:hover),
+  .fan-card:has(+ .fan-card:focus-within) {
+    transform: translateX(-18px) rotate(-10deg);
+  }
+
+  .fan-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (max-width: 991px) {
+  .fan-deck {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .fan-card,
+  .fan-card:nth-child(1),
+  .fan-card:nth-child(2),
+  .fan-card:nth-child(3) {
+    width: min(100%, 420px);
+    flex: 0 1 auto;
+    margin: 0;
+    transform: none;
+    z-index: auto;
+  }
 }
 
 /* =====================================================================
@@ -1730,7 +1765,6 @@ a {
   }
 
   .kpi-strip,
-  .flip-grid,
   .services-grid,
   .timeline {
     grid-template-columns: 1fr;
@@ -1781,7 +1815,12 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flip-icon { animation: none !important; }
-  .flip-card-wrap.reveal { transition-delay: 0ms !important; }
+  .flip-card.reveal { transition-delay: 0ms !important; }
+  .flip-card-front::before,
+  .flip-card-back::before {
+    --glow-angle: 42deg;
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

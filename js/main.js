@@ -316,20 +316,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".flip-card-wrap").forEach((card) => {
-      card.addEventListener("pointermove", (event) => {
-        const bounds = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
-        card.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.removeProperty("--mouse-x");
-        card.style.removeProperty("--mouse-y");
-      });
-    });
-  }
-
   // 6. Tarjetas giratorias (soporte clic/táctil y teclado)
   document.querySelectorAll(".flip-card").forEach((card) => {
     const toggleFlip = () => {
