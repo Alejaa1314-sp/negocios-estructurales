@@ -17,7 +17,7 @@
   <script src="js/scroll-animations.js" defer></script>
 </head>
 <body>
-  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Barra de navegación mínima (máximo 4 opciones) -->
   <header class="site-header" id="siteHeader">
@@ -68,23 +68,25 @@
       <div class="hero-grid-pattern" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <span class="hero-eyebrow hero-enter hero-enter-1">Negocios Estructurales S.A.S. • Bogotá, D.C.</span>
-        <h1 class="hero-title hero-enter hero-enter-2">
+        <span class="hero-eyebrow" data-reveal="hero-rise" style="--reveal-delay: 0ms">Negocios Estructurales S.A.S. • Bogotá, D.C.</span>
+        <h1 class="hero-title" data-reveal="hero-rise" style="--reveal-delay: 140ms">
           Conectamos soluciones,<br />
           <span class="accent-gradient-text">cuidamos tu futuro</span>
         </h1>
-        <p class="hero-subtitle hero-enter hero-enter-3">
+        <p class="hero-subtitle" data-reveal="hero-rise" style="--reveal-delay: 280ms">
           Gestión de cartera y atención al cliente ágil, transparente y centrada en las personas.
         </p>
 
-        <div class="hero-actions hero-enter hero-enter-4">
+        <div class="hero-actions" data-reveal="hero-rise" style="--reveal-delay: 420ms">
           <a href="#servicios" class="btn btn-primary">Conoce lo que hacemos</a>
         </div>
       </div>
 
-      <a href="#quienes-somos" class="scroll-cue hero-enter-mouse" aria-label="Desplazarse hacia Quiénes somos">
-        <span class="scroll-cue-dot"></span>
-      </a>
+      <div class="hero-scroll-wrap" data-reveal="hero-rise" style="--reveal-delay: 560ms">
+        <a href="#quienes-somos" class="scroll-cue" aria-label="Desplazarse hacia Quiénes somos">
+          <span class="scroll-cue-dot"></span>
+        </a>
+      </div>
     </section>
 
     <!-- 2. "Quiénes somos": carrusel, cifras animadas y Flip Cards -->
@@ -434,7 +436,7 @@
         </header>
 
         <div class="faq-list">
-          <div class="faq-item" data-reveal="stagger-up">
+          <div class="faq-item" data-reveal="stagger-up" style="--reveal-delay: 0ms">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
               <span>¿A qué se dedica Negocios Estructurales S.A.S. (NESAS)?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -446,7 +448,7 @@
             </div>
           </div>
 
-          <div class="faq-item" data-reveal="stagger-up">
+          <div class="faq-item" data-reveal="stagger-up" style="--reveal-delay: 100ms">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
               <span>¿En qué consisten los acuerdos de pago?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -458,7 +460,7 @@
             </div>
           </div>
 
-          <div class="faq-item" data-reveal="stagger-up">
+          <div class="faq-item" data-reveal="stagger-up" style="--reveal-delay: 200ms">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
               <span>¿Dónde se encuentra la sede institucional?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -470,7 +472,7 @@
             </div>
           </div>
 
-          <div class="faq-item" data-reveal="stagger-up">
+          <div class="faq-item" data-reveal="stagger-up" style="--reveal-delay: 300ms">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
               <span>¿Mis datos personales se manejan de forma segura?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -495,13 +497,13 @@
 
   <!-- Pie de página + Marca de agua NESAS 2026 -->
   <footer class="site-footer">
-    <div class="container footer-top">
-      <strong data-reveal="stagger-up">Negocios Estructurales S.A.S.</strong>
-      <span data-reveal="stagger-up">Bogotá, D.C.</span>
+    <div class="container footer-top" data-reveal="stagger-up" style="--reveal-delay: 0ms">
+      <strong>Negocios Estructurales S.A.S.</strong>
+      <span>Bogotá, D.C.</span>
     </div>
 
-    <div class="watermark-wrap" aria-hidden="true">
-      <span class="watermark-text" data-reveal="stagger-up">NESAS 2026</span>
+    <div class="watermark-wrap" aria-hidden="true" data-reveal="stagger-up" style="--reveal-delay: 120ms">
+      <span class="watermark-text">NESAS 2026</span>
     </div>
   </footer>
 
