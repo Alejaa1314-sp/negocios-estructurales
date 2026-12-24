@@ -87,99 +87,103 @@
 
     <!-- 2. "Quiénes somos": carrusel, cifras animadas y Flip Cards -->
     <section class="section section-alt" id="quienes-somos">
-      <div class="container">
-        <header class="section-head reveal">
+      <div class="about-split">
+        <header class="about-intro section-head reveal">
           <span class="section-kicker">Quiénes somos</span>
           <h2 class="section-title">Respaldo real en pocas palabras</h2>
         </header>
 
-        <div
-          class="about-carousel reveal"
-          id="aboutCarousel"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Información institucional de NESAS"
-          tabindex="0"
-        >
-          <div class="about-carousel-slides">
-            <article
-              class="about-slide is-active"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="1 de 2"
-              aria-hidden="false"
-            >
-              <div class="about-slide-copy">
-                <span class="section-kicker">Nosotros</span>
-                <h3>Gestión estructural, trato humano</h3>
-                <p>Negocios Estructurales S.A.S. es un centro de llamadas especializado en gestión de cartera y atención al cliente en Bogotá, D.C.</p>
-              </div>
-              <div class="about-slide-image">
-                <img
-                  src="img/nosotros-nesas.webp"
-                  alt="Entorno corporativo de Negocios Estructurales S.A.S."
-                  width="720"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.onerror=null;this.src='img/telesentinel edificio.png'"
-                />
-              </div>
-            </article>
+        <div class="about-carousel-col">
+          <div
+            class="about-carousel reveal"
+            id="aboutCarousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Información institucional de NESAS"
+            tabindex="0"
+          >
+            <div class="about-carousel-slides">
+              <article
+                class="about-slide is-active"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 de 2"
+                aria-hidden="false"
+              >
+                <div class="about-slide-copy">
+                  <span class="section-kicker">Nosotros</span>
+                  <h3>Gestión estructural, trato humano</h3>
+                  <p>Negocios Estructurales S.A.S. es un centro de llamadas especializado en gestión de cartera y atención al cliente en Bogotá, D.C.</p>
+                </div>
+                <div class="about-slide-image">
+                  <img
+                    src="img/nosotros-nesas.webp"
+                    alt="Entorno corporativo de Negocios Estructurales S.A.S."
+                    width="720"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.onerror=null;this.src='img/telesentinel edificio.png'"
+                  />
+                </div>
+              </article>
 
-            <article
-              class="about-slide about-slide-reverse"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="2 de 2"
-              aria-hidden="true"
-            >
-              <div class="about-slide-copy">
-                <span class="section-kicker">Misión y visión</span>
-                <h3>Soluciones claras y cercanas</h3>
-                <p>Facilitar acuerdos de cartera claros y empáticos, con la visión de ser referentes en gestión de call center humano, ágil y digitalmente cercano en Colombia.</p>
-              </div>
-              <div class="about-slide-image">
-                <img
-                  src="img/mision-vision-nesas.webp"
-                  alt="Representación visual de la misión y visión de NESAS"
-                  width="720"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.onerror=null;this.src='img/mision,vision,nesas.png'"
-                />
-              </div>
-            </article>
-          </div>
+              <article
+                class="about-slide about-slide-reverse"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 de 2"
+                aria-hidden="true"
+              >
+                <div class="about-slide-copy">
+                  <span class="section-kicker">Misión y visión</span>
+                  <h3>Soluciones claras y cercanas</h3>
+                  <p>Facilitar acuerdos de cartera claros y empáticos, con la visión de ser referentes en gestión de call center humano, ágil y digitalmente cercano en Colombia.</p>
+                </div>
+                <div class="about-slide-image">
+                  <img
+                    src="img/mision-vision-nesas.webp"
+                    alt="Representación visual de la misión y visión de NESAS"
+                    width="720"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.onerror=null;this.src='img/mision,vision,nesas.png'"
+                  />
+                </div>
+              </article>
+            </div>
 
-          <button
-            type="button"
-            class="about-carousel-control about-carousel-previous"
-            aria-label="Mostrar diapositiva anterior"
-          >‹</button>
-          <button
-            type="button"
-            class="about-carousel-control about-carousel-next"
-            aria-label="Mostrar diapositiva siguiente"
-          >›</button>
-
-          <div class="about-carousel-indicators" role="group" aria-label="Elegir diapositiva">
             <button
               type="button"
-              class="about-carousel-indicator is-active is-animating"
-              aria-label="Mostrar diapositiva 1: Nosotros"
-              aria-pressed="true"
-            ><span class="about-carousel-progress" aria-hidden="true"></span></button>
+              class="about-carousel-control about-carousel-previous"
+              aria-label="Mostrar diapositiva anterior"
+            >‹</button>
             <button
               type="button"
-              class="about-carousel-indicator"
-              aria-label="Mostrar diapositiva 2: Misión y visión"
-              aria-pressed="false"
-            ><span class="about-carousel-progress" aria-hidden="true"></span></button>
+              class="about-carousel-control about-carousel-next"
+              aria-label="Mostrar diapositiva siguiente"
+            >›</button>
+
+            <div class="about-carousel-indicators" role="group" aria-label="Elegir diapositiva">
+              <button
+                type="button"
+                class="about-carousel-indicator is-active is-animating"
+                aria-label="Mostrar diapositiva 1: Nosotros"
+                aria-pressed="true"
+              ><span class="about-carousel-progress" aria-hidden="true"></span></button>
+              <button
+                type="button"
+                class="about-carousel-indicator"
+                aria-label="Mostrar diapositiva 2: Misión y visión"
+                aria-pressed="false"
+              ><span class="about-carousel-progress" aria-hidden="true"></span></button>
+            </div>
           </div>
         </div>
+      </div>
 
+      <div class="container">
         <!-- Contadores animados -->
         <div class="stats-grid reveal">
           <div class="stat-card">

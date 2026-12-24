@@ -611,10 +611,39 @@ a {
   font-size: 1rem;
 }
 
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: 3rem;
+  width: min(1280px, 92%);
+  max-width: 1280px;
+  margin: 0 auto 3.5rem;
+}
+
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  text-align: center;
+}
+
+.about-intro .section-title {
+  text-wrap: balance;
+}
+
+.about-carousel-col {
+  min-width: 0;
+  width: 100%;
+}
+
 .about-carousel {
   position: relative;
-  max-width: 1040px;
-  margin: 0 auto 3.5rem;
+  width: 100%;
+  margin: 0;
   outline: none;
   touch-action: pan-y;
 }
@@ -632,7 +661,7 @@ a {
 .about-slide {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: stretch;
   min-width: 0;
   overflow: hidden;
@@ -666,7 +695,7 @@ a {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: clamp(2rem, 5vw, 4.5rem);
+  padding: 2.25rem 1.5rem 2.25rem 4rem;
 }
 
 .about-slide-copy .section-kicker {
@@ -705,6 +734,7 @@ a {
 
 .about-slide-reverse .about-slide-copy {
   order: 2;
+  padding: 2.25rem 4rem 2.25rem 1.5rem;
 }
 
 .about-slide-reverse .about-slide-image {
@@ -754,11 +784,11 @@ a {
 }
 
 .about-carousel-previous {
-  left: 1rem;
+  left: 12px;
 }
 
 .about-carousel-next {
-  right: 1rem;
+  right: 12px;
 }
 
 [data-theme="dark"] .about-carousel-control {
@@ -1454,6 +1484,45 @@ a {
 /* =====================================================================
    ADAPTACIÓN RESPONSIVA (100% móvil y tablet)
    ===================================================================== */
+@media (max-width: 1100px) {
+  .about-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .about-slide-copy,
+  .about-slide-reverse .about-slide-copy {
+    order: 2;
+    padding: 2rem 2.5rem 2.25rem;
+  }
+
+  .about-slide-image,
+  .about-slide-reverse .about-slide-image {
+    order: 1;
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .about-slide-image img {
+    min-height: 100%;
+  }
+
+  .about-slide-image::after,
+  .about-slide-reverse .about-slide-image::after {
+    background: linear-gradient(180deg, transparent 45%, var(--bg-surface) 100%);
+  }
+
+  .about-carousel-control {
+    top: 140px;
+  }
+}
+
+@media (max-width: 992px) {
+  .about-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
 @media (max-width: 960px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1523,30 +1592,15 @@ a {
     width: 100%;
   }
 
-  .about-slide {
-    grid-template-columns: 1fr;
-  }
-
   .about-slide-copy,
   .about-slide-reverse .about-slide-copy {
-    order: 2;
     padding: 1.7rem 1.4rem 2rem;
   }
 
   .about-slide-image,
   .about-slide-reverse .about-slide-image {
-    order: 1;
     height: 220px;
     min-height: 220px;
-  }
-
-  .about-slide-image img {
-    min-height: 100%;
-  }
-
-  .about-slide-image::after,
-  .about-slide-reverse .about-slide-image::after {
-    background: linear-gradient(180deg, transparent 45%, var(--bg-surface) 100%);
   }
 
   .about-carousel-control {
