@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/scroll-animations.js" defer></script>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"></div>
 
   <!-- Barra de navegación mínima (máximo 4 opciones) -->
   <header class="site-header" id="siteHeader">
@@ -66,21 +68,21 @@
       <div class="hero-grid-pattern" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <span class="hero-eyebrow reveal">Negocios Estructurales S.A.S. • Bogotá, D.C.</span>
-        <h1 class="hero-title reveal">
+        <span class="hero-eyebrow hero-enter hero-enter-1">Negocios Estructurales S.A.S. • Bogotá, D.C.</span>
+        <h1 class="hero-title hero-enter hero-enter-2">
           Conectamos soluciones,<br />
           <span class="accent-gradient-text">cuidamos tu futuro</span>
         </h1>
-        <p class="hero-subtitle reveal">
+        <p class="hero-subtitle hero-enter hero-enter-3">
           Gestión de cartera y atención al cliente ágil, transparente y centrada en las personas.
         </p>
 
-        <div class="hero-actions reveal">
+        <div class="hero-actions hero-enter hero-enter-4">
           <a href="#servicios" class="btn btn-primary">Conoce lo que hacemos</a>
         </div>
       </div>
 
-      <a href="#quienes-somos" class="scroll-cue" aria-label="Desplazarse hacia Quiénes somos">
+      <a href="#quienes-somos" class="scroll-cue hero-enter-mouse" aria-label="Desplazarse hacia Quiénes somos">
         <span class="scroll-cue-dot"></span>
       </a>
     </section>
@@ -88,14 +90,14 @@
     <!-- 2. "Quiénes somos": carrusel, cifras animadas y Flip Cards -->
     <section class="section section-alt" id="quienes-somos">
       <div class="about-split">
-        <header class="about-intro section-head reveal">
-          <span class="section-kicker">Quiénes somos</span>
-          <h2 class="section-title">Respaldo real en pocas palabras</h2>
+        <header class="about-intro section-head" data-reveal="fade-left">
+          <span class="section-kicker" data-reveal="clip-up">Quiénes somos</span>
+          <h2 class="section-title" data-reveal="rise-blur">Respaldo real en pocas palabras</h2>
         </header>
 
-        <div class="about-carousel-col">
+        <div class="about-carousel-col" data-reveal="fade-right">
           <div
-            class="about-carousel reveal"
+            class="about-carousel"
             id="aboutCarousel"
             role="region"
             aria-roledescription="carousel"
@@ -185,7 +187,7 @@
 
       <div class="container">
         <!-- Contadores animados -->
-        <div class="kpi-strip reveal">
+        <div class="kpi-strip" data-reveal="zoom-soft">
           <div class="kpi-item">
             <span class="stat-value" data-target="3" data-prefix="+" data-suffix="">+0</span>
             <span class="stat-label">Años de trayectoria</span>
@@ -201,9 +203,9 @@
         </div>
 
         <!-- 3 Tarjetas giratorias (Misión, Visión, Valores) -->
-        <div class="fan-deck">
+        <div class="fan-deck" data-reveal="fan-open">
           <div class="fan-card flip-card-wrap">
-            <article class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Misión — tocar o pasar el cursor para girar">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Misión — tocar o pasar el cursor para girar">
               <div class="flip-card-inner">
                 <div class="flip-face flip-card-front">
                   <span class="flip-icon" aria-hidden="true">
@@ -225,7 +227,7 @@
           </div>
 
           <div class="fan-card flip-card-wrap">
-            <article class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Visión — tocar o pasar el cursor para girar">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Visión — tocar o pasar el cursor para girar">
               <div class="flip-card-inner">
                 <div class="flip-face flip-card-front">
                   <span class="flip-icon" aria-hidden="true">
@@ -246,7 +248,7 @@
           </div>
 
           <div class="fan-card flip-card-wrap">
-            <article class="flip-card reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Valores — tocar o pasar el cursor para girar">
+            <article class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Valores — tocar o pasar el cursor para girar">
               <div class="flip-card-inner">
                 <div class="flip-face flip-card-front">
                   <span class="flip-icon" aria-hidden="true">
@@ -271,23 +273,23 @@
     <!-- 3. Servicios interactivos (cuadrícula limpia + tabs + modal bajo demanda) -->
     <section class="section" id="servicios">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-kicker">Servicios</span>
-          <h2 class="section-title">Soluciones claras, sin abrumarte</h2>
-          <p class="section-desc">Explora las áreas de gestión y consulta el detalle de cada servicio.</p>
+        <header class="section-head">
+          <span class="section-kicker" data-reveal="clip-up">Servicios</span>
+          <h2 class="section-title" data-reveal="rise-blur">Soluciones claras, sin abrumarte</h2>
+          <p class="section-desc" data-reveal="rise-blur">Explora las áreas de gestión y consulta el detalle de cada servicio.</p>
         </header>
 
         <!-- Barra de pestañas (Tabs) -->
-        <div class="tabs-bar reveal" role="tablist" aria-label="Filtrar servicios por área">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="all">Todos</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="cobranza">Cobranza</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="atencion">Atención</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="digital">Digital</button>
+        <div class="tabs-bar" role="tablist" aria-label="Filtrar servicios por área">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="all" data-reveal="stagger-up">Todos</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="cobranza" data-reveal="stagger-up">Cobranza</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="atencion" data-reveal="stagger-up">Atención</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="digital" data-reveal="stagger-up">Digital</button>
         </div>
 
         <!-- Tarjetas limpias: Ícono + Título + 3 palabras clave -->
-        <div class="services-grid reveal" id="servicesGrid">
-          <button type="button" class="service-card" data-category="cobranza" data-service="preventiva">
+        <div class="services-grid" id="servicesGrid">
+          <button type="button" class="service-card" data-category="cobranza" data-service="preventiva" data-reveal="stagger-up">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="17" rx="3"></rect>
@@ -303,7 +305,7 @@
             <span class="service-more">Ver detalle →</span>
           </button>
 
-          <button type="button" class="service-card" data-category="cobranza" data-service="administrativa">
+          <button type="button" class="service-card" data-category="cobranza" data-service="administrativa" data-reveal="stagger-up">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -319,7 +321,7 @@
             <span class="service-more">Ver detalle →</span>
           </button>
 
-          <button type="button" class="service-card" data-category="cobranza" data-service="acuerdos">
+          <button type="button" class="service-card" data-category="cobranza" data-service="acuerdos" data-reveal="stagger-up">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 11l-4 4-2-2"></path>
@@ -336,7 +338,7 @@
             <span class="service-more">Ver detalle →</span>
           </button>
 
-          <button type="button" class="service-card" data-category="atencion" data-service="soporte">
+          <button type="button" class="service-card" data-category="atencion" data-service="soporte" data-reveal="stagger-up">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 14v-2a9 9 0 0 1 18 0v2"></path>
@@ -352,7 +354,7 @@
             <span class="service-more">Ver detalle →</span>
           </button>
 
-          <button type="button" class="service-card" data-category="digital" data-service="portal">
+          <button type="button" class="service-card" data-category="digital" data-service="portal" data-reveal="stagger-up">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="13" rx="2"></rect>
@@ -374,13 +376,13 @@
     <!-- 4. "Así trabajamos" (Línea de tiempo visual horizontal) -->
     <section class="section section-alt" id="proceso">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-kicker">Así trabajamos</span>
-          <h2 class="section-title">Un proceso claro y estructurado</h2>
+        <header class="section-head">
+          <span class="section-kicker" data-reveal="clip-up">Así trabajamos</span>
+          <h2 class="section-title" data-reveal="rise-blur">Un proceso claro y estructurado</h2>
         </header>
 
-        <ol class="timeline reveal">
-          <li class="timeline-step">
+        <ol class="timeline">
+          <li class="timeline-step" data-reveal="fade-left">
             <div class="step-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"></path>
@@ -391,7 +393,7 @@
             <p>Reconocemos el contexto y las características de cada gestión.</p>
           </li>
 
-          <li class="timeline-step">
+          <li class="timeline-step" data-reveal="fade-right">
             <div class="step-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -403,7 +405,7 @@
             <p>Revisamos la información con criterios de reserva y claridad.</p>
           </li>
 
-          <li class="timeline-step">
+          <li class="timeline-step" data-reveal="fade-left">
             <div class="step-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"></path>
@@ -414,7 +416,7 @@
             <p>Definimos alternativas viables según cada situación.</p>
           </li>
 
-          <li class="timeline-step">
+          <li class="timeline-step" data-reveal="fade-right">
             <div class="step-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 6L9 17l-5-5"></path>
@@ -431,13 +433,13 @@
     <!-- 5. Preguntas frecuentes (Acordeón fluido) -->
     <section class="section" id="faq">
       <div class="container faq-wrap">
-        <header class="section-head reveal">
-          <span class="section-kicker">Preguntas frecuentes</span>
-          <h2 class="section-title">Respuestas directas</h2>
+        <header class="section-head">
+          <span class="section-kicker" data-reveal="clip-up">Preguntas frecuentes</span>
+          <h2 class="section-title" data-reveal="rise-blur">Respuestas directas</h2>
         </header>
 
-        <div class="faq-list reveal">
-          <div class="faq-item">
+        <div class="faq-list">
+          <div class="faq-item" data-reveal="stagger-up">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
               <span>¿A qué se dedica Negocios Estructurales S.A.S. (NESAS)?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -449,7 +451,7 @@
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-reveal="stagger-up">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
               <span>¿En qué consisten los acuerdos de pago?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -461,7 +463,7 @@
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-reveal="stagger-up">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
               <span>¿Dónde se encuentra la sede institucional?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -473,7 +475,7 @@
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-reveal="stagger-up">
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
               <span>¿Mis datos personales se manejan de forma segura?</span>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -489,7 +491,7 @@
     </section>
 
     <section class="location-section" aria-label="Ubicación institucional">
-      <div class="container location-note">
+      <div class="container location-note" data-reveal="zoom-soft">
         <span class="section-kicker">Ubicación institucional</span>
         <p>Edificio Fénix Telesentinel — Cra. 7 #32-29, Piso 30, Bogotá, D.C.</p>
       </div>
@@ -499,12 +501,12 @@
   <!-- Pie de página + Marca de agua NESAS 2026 -->
   <footer class="site-footer">
     <div class="container footer-top">
-      <strong>Negocios Estructurales S.A.S.</strong>
-      <span>Bogotá, D.C.</span>
+      <strong data-reveal="stagger-up">Negocios Estructurales S.A.S.</strong>
+      <span data-reveal="stagger-up">Bogotá, D.C.</span>
     </div>
 
     <div class="watermark-wrap" aria-hidden="true">
-      <span class="watermark-text">NESAS 2026</span>
+      <span class="watermark-text" data-reveal="stagger-up">NESAS 2026</span>
     </div>
   </footer>
 

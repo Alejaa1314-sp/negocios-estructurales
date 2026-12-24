@@ -77,26 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((sec) => navObserver.observe(sec));
   }
 
-  // 3. Animaciones ligeras al hacer scroll
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // 4. Contadores animados al entrar en vista
+  // 3. Contadores animados al entrar en vista
   const counters = document.querySelectorAll(".stat-value[data-target]");
   const animateCounter = (el) => {
     const target = Number(el.getAttribute("data-target") || 0);
@@ -136,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach(animateCounter);
   }
 
-  // 5. Carrusel institucional
+  // 4. Carrusel institucional
   const aboutCarousel = document.getElementById("aboutCarousel");
   if (aboutCarousel) {
     const slides = Array.from(aboutCarousel.querySelectorAll(".about-slide"));
@@ -316,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6. Tarjetas giratorias (soporte clic/táctil y teclado)
+  // 5. Tarjetas giratorias (soporte clic/táctil y teclado)
   document.querySelectorAll(".flip-card").forEach((card) => {
     const toggleFlip = () => {
       const flipped = card.classList.toggle("is-flipped");
@@ -331,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Servicios: Tabs + Modal de detalle bajo demanda
+  // 6. Servicios: Tabs + Modal de detalle bajo demanda
   const serviceDetails = {
     preventiva: {
       tag: "Cobranza",
@@ -401,6 +382,9 @@ document.addEventListener("DOMContentLoaded", () => {
       serviceCards.forEach((card) => {
         const match = filter === "all" || card.getAttribute("data-category") === filter;
         card.classList.toggle("is-hidden", !match);
+        if (match) {
+          card.classList.add("is-visible", "is-settled");
+        }
       });
     });
   });
@@ -452,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === serviceModal) closeModal(serviceModal);
   });
 
-  // 8. Acordeón de Preguntas Frecuentes
+  // 7. Acordeón de Preguntas Frecuentes
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     const trigger = item.querySelector(".faq-trigger");
