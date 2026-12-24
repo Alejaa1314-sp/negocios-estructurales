@@ -1,8 +1,7 @@
 // =====================================================================
 // NESAS — Negocios Estructurales S.A.S.
 // Interactividad: tema claro/oscuro, menú móvil, contadores animados,
-// flip cards táctiles, tabs + modal de servicios, acordeón FAQ,
-// copiar correo, modal de mapa y formulario de 3 campos con validación real.
+// flip cards táctiles, tabs + modal de servicios y acordeón FAQ.
 // =====================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -159,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Cobranza Preventiva",
       desc: "Recordatorios oportunos y respetuosos antes de cada vencimiento para cuidar tus cuentas sin estrés.",
       bullets: [
-        "Avisos multicanal claros por llamada, correo o mensajería.",
+        "Avisos preventivos oportunos y respetuosos.",
         "Prevención de intereses por mora y reportes innecesarios.",
         "Atención amable y enfocada en el acompañamiento."
       ]
@@ -167,11 +166,11 @@ document.addEventListener("DOMContentLoaded", () => {
     administrativa: {
       tag: "Cobranza",
       title: "Cobranza Administrativa",
-      desc: "Orientación precisa sobre saldos, fechas de corte, abonos y soportes de pago.",
+      desc: "Gestión organizada de saldos, fechas de corte, abonos y soportes de pago.",
       bullets: [
-        "Información clara y sin letras pequeñas.",
-        "Asesores capacitados en comunicación empática.",
-        "Trazabilidad ordenada en cada contacto."
+        "Información clara sobre cada etapa de la gestión.",
+        "Criterios de atención respetuosa y empática.",
+        "Trazabilidad ordenada de los procesos."
       ]
     },
     acuerdos: {
@@ -187,20 +186,20 @@ document.addEventListener("DOMContentLoaded", () => {
     soporte: {
       tag: "Atención",
       title: "Atención al Cliente",
-      desc: "Acompañamiento humano y ágil para resolver consultas, actualizar datos y radicar solicitudes.",
+      desc: "Acompañamiento humano y ágil en la gestión de consultas, actualización de datos y solicitudes.",
       bullets: [
-        "Menor tiempo de espera en tus gestiones.",
-        "Respuestas claras en lenguaje cotidiano.",
-        "Canales oficiales verificables en Bogotá, D.C."
+        "Procesos de atención organizados.",
+        "Información clara en lenguaje cotidiano.",
+        "Gestión con enfoque en las personas."
       ]
     },
     portal: {
       tag: "Digital",
       title: "Canales Digitales",
-      desc: "Una experiencia web más ordenada, rápida y cómoda desde computador o celular.",
+      desc: "Experiencias digitales organizadas, adaptables y cómodas desde computador o celular.",
       bullets: [
-        "Acceso directo a correo, WhatsApp y mapa en un toque.",
-        "Navegación simple sin bloques extensos de texto.",
+        "Diseño adaptable a diferentes dispositivos.",
+        "Navegación clara y sencilla.",
         "Modo claro y oscuro para mayor comodidad visual."
       ]
     }
@@ -233,9 +232,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const serviceModalBullets = document.getElementById("serviceModalBullets");
   const closeServiceModal = document.getElementById("closeServiceModal");
   const dismissServiceBtn = document.getElementById("dismissServiceBtn");
-  const requestServiceBtn = document.getElementById("requestServiceBtn");
-
-  let activeServiceTitle = "";
 
   const openModal = (modal) => {
     if (!modal) return;
@@ -246,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeModal = (modal) => {
     if (!modal) return;
     modal.hidden = true;
-    if (serviceModal?.hidden && mapModal?.hidden) {
+    if (serviceModal?.hidden) {
       document.body.style.overflow = "";
     }
   };
@@ -257,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = serviceDetails[key];
       if (!data) return;
 
-      activeServiceTitle = data.title;
       serviceModalTag.textContent = data.tag;
       serviceModalTitle.textContent = data.title;
       serviceModalDesc.textContent = data.desc;
@@ -277,16 +272,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === serviceModal) closeModal(serviceModal);
   });
 
-  requestServiceBtn?.addEventListener("click", () => {
-    closeModal(serviceModal);
-    const msgInput = document.getElementById("mensaje");
-    if (msgInput && activeServiceTitle) {
-      msgInput.value = `Hola, me gustaría recibir información sobre ${activeServiceTitle}.`;
-      msgInput.dispatchEvent(new Event("input"));
-    }
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
-  });
-
   // 7. Acordeón de Preguntas Frecuentes
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -304,165 +289,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Toast helper
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-  const showToast = (text) => {
-    if (!toastEl) return;
-    toastEl.textContent = text;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-  };
-
-  // 9. Apertura del correo de Recursos Humanos con fallback a Gmail web
-  const rrhhEmailBtn = document.getElementById("rrhhEmailBtn");
-  rrhhEmailBtn?.addEventListener("click", (e) => {
-    e.preventDefault();
-    const mailtoUrl = "mailto:fernanda.rrhnesas@gmail.com,marisolrubianorrhnesas@gmail.com,marianabustosrrhnesas@gmail.com,paulaaguilar.rrhnesas@gmail.com?subject=Consulta%20Recursos%20Humanos%20-%20NESAS";
-    const gmailWebUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=fernanda.rrhnesas@gmail.com,marisolrubianorrhnesas@gmail.com,marianabustosrrhnesas@gmail.com,paulaaguilar.rrhnesas@gmail.com&su=Consulta%20Recursos%20Humanos%20-%20NESAS";
-    let appOpened = false;
-    let fallbackTimer;
-
-    const cleanup = () => {
-      window.removeEventListener("blur", markAppOpened);
-      window.removeEventListener("pagehide", markAppOpened);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      clearTimeout(fallbackTimer);
-    };
-    const markAppOpened = () => {
-      appOpened = true;
-      cleanup();
-    };
-    const handleVisibilityChange = () => {
-      if (document.hidden) markAppOpened();
-    };
-
-    window.addEventListener("blur", markAppOpened);
-    window.addEventListener("pagehide", markAppOpened);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.location.href = mailtoUrl;
-
-    fallbackTimer = setTimeout(() => {
-      cleanup();
-      if (!appOpened && !document.hidden && document.hasFocus()) {
-        const gmailWindow = window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
-        if (gmailWindow === null) window.location.href = gmailWebUrl;
-      }
-    }, 1500);
-  });
-
-  // 10. Modal de Mapa Interactivo
-  const openMapBtn = document.getElementById("openMapBtn");
-  const mapModal = document.getElementById("mapModal");
-  const closeMapModal = document.getElementById("closeMapModal");
-  const dismissMapBtn = document.getElementById("dismissMapBtn");
-
-  openMapBtn?.addEventListener("click", () => {
-    openModal(mapModal);
-    openMapBtn.setAttribute("aria-expanded", "true");
-  });
-  const handleMapClose = () => {
-    closeModal(mapModal);
-    openMapBtn?.setAttribute("aria-expanded", "false");
-  };
-  closeMapModal?.addEventListener("click", handleMapClose);
-  dismissMapBtn?.addEventListener("click", handleMapClose);
-  mapModal?.addEventListener("click", (e) => {
-    if (e.target === mapModal) handleMapClose();
-  });
-
   // Cerrar modales con tecla Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!serviceModal?.hidden) closeModal(serviceModal);
-      if (!mapModal?.hidden) handleMapClose();
     }
   });
 
-  // 11. Formulario súper corto (3 campos) con validación visual en tiempo real
-  const contactForm = document.getElementById("contactForm");
-  const formSuccessCard = document.getElementById("formSuccessCard");
-  const successText = document.getElementById("successText");
-  const newMessageBtn = document.getElementById("newMessageBtn");
-
-  const nombreInput = document.getElementById("nombre");
-  const contactoInput = document.getElementById("contactoInput");
-  const mensajeInput = document.getElementById("mensaje");
-
-  const hasUnsafe = (val) => /[<>]/.test(val);
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const phoneRegex = /^[+]?[\d\s()-]{7,18}$/;
-
-  const setFieldState = (input, msgEl, ok, msg) => {
-    const group = input.closest(".field-group");
-    group.classList.toggle("is-valid", ok);
-    group.classList.toggle("is-invalid", !ok);
-    if (msgEl) msgEl.textContent = msg;
-    return ok;
-  };
-
-  const validateNombre = () => {
-    const val = nombreInput.value.trim();
-    const msgEl = document.getElementById("nombreMsg");
-    if (!val) return setFieldState(nombreInput, msgEl, false, "Escribe tu nombre.");
-    if (hasUnsafe(val)) return setFieldState(nombreInput, msgEl, false, "No se permiten caracteres < o >.");
-    if (val.length < 2) return setFieldState(nombreInput, msgEl, false, "Ingresa al menos 2 caracteres.");
-    return setFieldState(nombreInput, msgEl, true, "Se ve bien.");
-  };
-
-  const validateContacto = () => {
-    const val = contactoInput.value.trim();
-    const msgEl = document.getElementById("contactoMsg");
-    if (!val) return setFieldState(contactoInput, msgEl, false, "Ingresa un correo o teléfono.");
-    if (hasUnsafe(val)) return setFieldState(contactoInput, msgEl, false, "Caracteres no válidos.");
-    if (!emailRegex.test(val) && !phoneRegex.test(val)) {
-      return setFieldState(contactoInput, msgEl, false, "Escribe un correo válido o un número telefónico.");
-    }
-    return setFieldState(contactoInput, msgEl, true, "Dato válido.");
-  };
-
-  const validateMensaje = () => {
-    const val = mensajeInput.value.trim();
-    const msgEl = document.getElementById("mensajeMsg");
-    if (!val) return setFieldState(mensajeInput, msgEl, false, "Cuéntanos brevemente tu consulta.");
-    if (hasUnsafe(val)) return setFieldState(mensajeInput, msgEl, false, "No se permiten caracteres < o >.");
-    if (val.length < 6) return setFieldState(mensajeInput, msgEl, false, "Escribe un mensaje un poco más claro.");
-    return setFieldState(mensajeInput, msgEl, true, "Listo para enviar.");
-  };
-
-  nombreInput?.addEventListener("input", validateNombre);
-  contactoInput?.addEventListener("input", validateContacto);
-  mensajeInput?.addEventListener("input", validateMensaje);
-
-  contactForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const ok1 = validateNombre();
-    const ok2 = validateContacto();
-    const ok3 = validateMensaje();
-
-    if (!ok1 || !ok2 || !ok3) {
-      showToast("Revisa los campos marcados antes de enviar.");
-      return;
-    }
-
-    const userName = nombreInput.value.trim();
-    if (successText) {
-      successText.textContent = `Gracias, ${userName}. Nuestro equipo de NESAS te responderá muy pronto.`;
-    }
-    contactForm.hidden = true;
-    formSuccessCard.hidden = false;
-  });
-
-  newMessageBtn?.addEventListener("click", () => {
-    contactForm.reset();
-    contactForm.querySelectorAll(".field-group").forEach((g) => {
-      g.classList.remove("is-valid", "is-invalid");
-      const m = g.querySelector(".field-msg");
-      if (m) m.textContent = "";
-    });
-    formSuccessCard.hidden = true;
-    contactForm.hidden = false;
-    nombreInput?.focus();
-  });
 });
