@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
-  <script src="js/scroll-animations.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <script src="js/scroll-animations.js?v=5" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -324,25 +324,39 @@
           <h2 class="section-title" id="operations-title" data-reveal="rise-blur">Una ruta clara entre análisis, acuerdo y cierre</h2>
         </header>
 
-        <div class="operations-map" data-reveal="zoom-soft">
-          <svg viewBox="0 0 760 260" role="img" aria-labelledby="operations-map-title operations-map-desc">
-            <title id="operations-map-title">Operación centralizada desde Bogotá hacia México y España</title>
-            <desc id="operations-map-desc">Diagrama que conecta Bogotá, México y España.</desc>
+        <div class="operations-map" data-reveal="zoom-soft" role="img" aria-label="Cobertura operativa desde Bogotá hacia México y España">
+          <svg class="operations-routes" viewBox="0 0 760 300" aria-hidden="true">
             <defs>
-              <linearGradient id="route-line" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="route-line-mx" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1E40AF" />
+                <stop offset="1" stop-color="#0E7490" />
+              </linearGradient>
+              <linearGradient id="route-line-es" x1="1" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#1E40AF" />
                 <stop offset="1" stop-color="#0E7490" />
               </linearGradient>
             </defs>
-            <path d="M380 190 C330 125 260 80 130 70 M380 190 C430 125 500 80 630 70" fill="none" stroke="url(#route-line)" stroke-width="3" stroke-dasharray="8 8" />
-            <circle cx="130" cy="70" r="37" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-            <text x="130" y="77" text-anchor="middle" class="operation-map-code">MX</text>
-            <circle cx="630" cy="70" r="37" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-            <text x="630" y="77" text-anchor="middle" class="operation-map-code">ES</text>
-            <circle cx="380" cy="190" r="42" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-            <text x="380" y="197" text-anchor="middle" class="operation-map-code">CO</text>
-            <text x="380" y="238" text-anchor="middle" class="operation-map-caption">Bogotá, D.C.</text>
+            <path class="operations-route operations-route-mx" d="M380 240 C330 210 260 145 150 92" />
+            <path class="operations-route operations-route-es" d="M380 240 C430 210 500 145 610 92" />
           </svg>
+
+          <div class="operation-node operation-node-mx">
+            <img src="img/bandera_MX.webp" alt="Bandera de México" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>México</strong>
+            <span>MX · Campaña activa</span>
+          </div>
+
+          <div class="operation-node operation-node-co">
+            <img src="img/bandera_CO.webp" alt="Bandera de Colombia" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>Bogotá, D.C.</strong>
+            <span>CO · Sede operativa</span>
+          </div>
+
+          <div class="operation-node operation-node-es">
+            <img src="img/bandera_ES.webp" alt="Bandera de España" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>España</strong>
+            <span>ES · Campaña activa</span>
+          </div>
         </div>
 
         <div class="process-stage">
@@ -530,6 +544,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>

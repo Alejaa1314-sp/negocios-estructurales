@@ -65,21 +65,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return section ? [section] : [];
   });
 
-  if ("IntersectionObserver" in window && sections.length) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("href") === id);
-            });
-          }
-        });
-      },
-      { rootMargin: "-40% 0px -50% 0px" }
-    );
-    sections.forEach((sec) => navObserver.observe(sec));
+  if (sections.length) {
+    let scrollSpyFrame = null;
+
+    const updateActiveNav = () => {
+      scrollSpyFrame = null;
+      const marker = Math.max(120, window.innerHeight * 0.32);
+      let activeSection = sections[0];
+
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) {
+          activeSection = section;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${activeSection.id}`);
+      });
+    };
+
+    const scheduleScrollSpy = () => {
+      if (scrollSpyFrame !== null) return;
+      scrollSpyFrame = window.requestAnimationFrame(updateActiveNav);
+    };
+
+    window.addEventListener("scroll", scheduleScrollSpy, { passive: true });
+    window.addEventListener("resize", scheduleScrollSpy, { passive: true });
+    updateActiveNav();
   }
 
   // 3. Contadores animados al entrar en vista

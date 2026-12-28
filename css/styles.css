@@ -132,6 +132,10 @@ html {
   scroll-padding-top: 84px;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -1291,33 +1295,142 @@ a {
 }
 
 .operations-map {
+  position: relative;
   max-width: 760px;
+  height: 340px;
   margin: 0 auto 3.5rem;
-  padding: 1.25rem 1.5rem;
+  overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: 24px;
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
 }
 
-.operations-map svg {
-  display: block;
+.operations-routes {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-.operation-map-code {
-  fill: var(--text-primary);
+.operations-route {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 9 11;
+  animation: routeFlow 2.8s linear infinite;
+}
+
+.operations-route-mx {
+  stroke: url(#route-line-mx);
+}
+
+.operations-route-es {
+  stroke: url(#route-line-es);
+}
+
+@keyframes routeFlow {
+  to { stroke-dashoffset: -40; }
+}
+
+.operation-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: 150px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform var(--transition);
+}
+
+.operation-node img {
+  width: clamp(56px, 9vw, 80px);
+  height: clamp(56px, 9vw, 80px);
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  transition: filter 0.35s ease, box-shadow var(--transition), transform var(--transition);
+}
+
+.operation-node strong {
+  margin-top: 0.55rem;
+  color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 0.95rem;
 }
 
-.operation-map-caption {
-  fill: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
+.operation-node span {
+  margin-top: 0.12rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.operation-node-mx {
+  top: 44px;
+  left: 8%;
+}
+
+.operation-node-mx img {
+  box-shadow: 0 8px 22px rgba(22, 101, 52, 0.25), 0 8px 22px rgba(185, 28, 28, 0.18);
+}
+
+.operation-node-mx:hover {
+  transform: translateY(-2px);
+}
+
+.operation-node-mx:hover img {
+  box-shadow: 0 10px 26px rgba(22, 101, 52, 0.30), 0 10px 26px rgba(185, 28, 28, 0.22);
+}
+
+.operation-node-es {
+  top: 44px;
+  right: 8%;
+}
+
+.operation-node-es img {
+  box-shadow: 0 8px 22px rgba(202, 138, 4, 0.25), 0 8px 22px rgba(185, 28, 28, 0.18);
+}
+
+.operation-node-es:hover {
+  transform: translateY(-2px);
+}
+
+.operation-node-es:hover img {
+  box-shadow: 0 10px 26px rgba(202, 138, 4, 0.30), 0 10px 26px rgba(185, 28, 28, 0.22);
+}
+
+.operation-node-co {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.operation-node-co img {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.operation-node-co:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.operation-node-co:hover img {
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+[data-theme="dark"] .operation-node img {
+  border-color: rgba(226, 232, 240, 0.18);
+  filter: brightness(0.85) saturate(0.85);
+}
+
+[data-theme="dark"] .operation-node-co img {
+  box-shadow: 0 8px 22px rgba(86, 182, 194, 0.18);
+}
+
+[data-theme="dark"] .operation-node-co:hover img {
+  box-shadow: 0 10px 26px rgba(86, 182, 194, 0.24);
 }
 
 .process-stage {
@@ -2177,6 +2290,36 @@ a {
 }
 
 @media (max-width: 768px) {
+  .operations-map {
+    height: 300px;
+  }
+
+  .operation-node {
+    width: 112px;
+  }
+
+  .operation-node-mx {
+    top: 36px;
+    left: 1%;
+  }
+
+  .operation-node-es {
+    top: 36px;
+    right: 1%;
+  }
+
+  .operation-node-co {
+    bottom: 12px;
+  }
+
+  .operation-node strong {
+    font-size: 0.84rem;
+  }
+
+  .operation-node span {
+    font-size: 0.7rem;
+  }
+
   .section {
     padding: 4.5rem 0;
   }
@@ -2283,6 +2426,27 @@ a {
 }
 
 @media (max-width: 600px) {
+  .operations-map {
+    height: 280px;
+  }
+
+  .operation-node-mx,
+  .operation-node-es {
+    top: 30px;
+  }
+
+  .operation-node-mx {
+    left: -2%;
+  }
+
+  .operation-node-es {
+    right: -2%;
+  }
+
+  .operation-node-co {
+    bottom: 8px;
+  }
+
   .services-section.is-expanded .services-group:not(.is-clone) {
     grid-template-columns: 1fr;
   }
@@ -2324,6 +2488,9 @@ a {
   .flip-card-front::before,
   .flip-card-back::before {
     --glow-angle: 42deg;
+    animation: none !important;
+  }
+  .operations-route {
     animation: none !important;
   }
   *, *::before, *::after {
