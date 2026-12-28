@@ -17,7 +17,7 @@
   --accent-icon: var(--color-primary);
 
   --bg-page: var(--bg-main);
-  --bg-alt: #E9EFF5;
+  --bg-alt: #E6ECF2;
   --bg-surface-hover: #F4F8FC;
   --bg-header: rgba(241, 245, 249, 0.92);
 
@@ -72,8 +72,8 @@
 [data-theme="dark"] {
   --bg-main: #0F172A;
   --bg-surface: #182234;
-  --border-subtle: #263449;
-  --accent: #22D3EE;
+  --border-subtle: rgba(226, 232, 240, 0.09);
+  --accent: #56B6C2;
   --color-secondary: #60A5FA;
   --text-main: #E2E8F0;
   --text-muted: #94A3B8;
@@ -88,7 +88,7 @@
   --bg-header: rgba(15, 23, 42, 0.92);
 
   --text-primary: var(--text-main);
-  --text-secondary: var(--color-secondary);
+  --text-secondary: #94A3B8;
 
   --border-color: var(--border-subtle);
   --border-strong: rgba(34, 211, 238, 0.48);
@@ -442,7 +442,7 @@ a {
   overflow: hidden;
   background-image:
     var(--hero-overlay),
-    url("../img/arquitectura\ bogota.png"),
+    url("../img/arquitectura bogota.webp"),
     linear-gradient(135deg, var(--bg-page), var(--bg-alt));
   background-size: cover;
   background-position: center;
@@ -1277,6 +1277,152 @@ a {
 /* =====================================================================
    3. SOLUCIONES — Carrusel continuo y cuadrícula expandible
    ===================================================================== */
+/* Identidad y operación integradas */
+.identity-block {
+  margin-top: 4.5rem;
+}
+
+.identity-head {
+  margin-bottom: 2.25rem;
+}
+
+.operations-section {
+  background: var(--bg-alt);
+}
+
+.operations-map {
+  max-width: 760px;
+  margin: 0 auto 3.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.operations-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.operation-map-code {
+  fill: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.operation-map-caption {
+  fill: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.process-stage {
+  margin-top: 2.75rem;
+}
+
+.process-stage-title {
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-grid li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  min-height: 92px;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-grid span {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.process-grid strong {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.country-card {
+  padding: 1.35rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.country-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.country-heading h4 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.country-heading p {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.country-flag {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.country-card > p,
+.operations-note {
+  color: var(--text-secondary);
+}
+
+.operations-note {
+  max-width: 68ch;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
 .services-head {
   max-width: 920px;
   margin-bottom: 2.75rem;
@@ -2080,12 +2226,22 @@ a {
   }
 
   .kpi-strip,
-  .timeline {
+  .timeline,
+  .process-grid,
+  .country-grid {
     grid-template-columns: 1fr;
   }
 
   .kpi-item {
     padding: 1.6rem 1.25rem;
+  }
+
+  .process-grid li {
+    min-height: 82px;
+  }
+
+  .operations-map {
+    padding: 0.75rem;
   }
 
   .kpi-item:not(:last-child)::after {

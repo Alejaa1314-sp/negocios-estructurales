@@ -1,7 +1,7 @@
 // =====================================================================
 // NESAS — Negocios Estructurales S.A.S.
 // Interactividad: tema claro/oscuro, menú móvil, contadores animados,
-// flip cards táctiles, tabs + modal de servicios y acordeón FAQ.
+// flip cards táctiles, carrusel de servicios, filtros y acordeón FAQ.
 // =====================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
