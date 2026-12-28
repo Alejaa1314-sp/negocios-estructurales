@@ -340,65 +340,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Servicios: carrusel, filtros y modal de detalle bajo demanda
-  const serviceDetails = {
-    preventiva: {
-      tag: "Cartera",
-      title: "Cobranza Preventiva",
-      desc: "Recordatorios oportunos y respetuosos antes de cada vencimiento para cuidar tus cuentas sin estrés.",
-      bullets: [
-        "Avisos preventivos oportunos y respetuosos.",
-        "Prevención de intereses por mora y reportes innecesarios.",
-        "Atención amable y enfocada en el acompañamiento."
-      ]
-    },
-    administrativa: {
-      tag: "Cartera",
-      title: "Cobranza Administrativa",
-      desc: "Gestión organizada de saldos, fechas de corte, abonos y soportes de pago.",
-      bullets: [
-        "Información clara sobre cada etapa de la gestión.",
-        "Criterios de atención respetuosa y empática.",
-        "Trazabilidad ordenada de los procesos."
-      ]
-    },
-    acuerdos: {
-      tag: "Cartera",
-      title: "Acuerdos de Pago",
-      desc: "Construimos alternativas flexibles y realistas ajustadas a las posibilidades de cada persona.",
-      bullets: [
-        "Planes de normalización paso a paso.",
-        "Explicación transparente de plazos y compromisos.",
-        "Seguimiento cercano hasta el cierre del acuerdo."
-      ]
-    },
-    soporte: {
-      tag: "Atención",
-      title: "Atención al Cliente",
-      desc: "Acompañamiento humano y ágil en la gestión de consultas, actualización de datos y solicitudes.",
-      bullets: [
-        "Procesos de atención organizados.",
-        "Información clara en lenguaje cotidiano.",
-        "Gestión con enfoque en las personas."
-      ]
-    },
-    portal: {
-      tag: "Digital",
-      title: "Canales Digitales",
-      desc: "Experiencias digitales organizadas, adaptables y cómodas desde computador o celular.",
-      bullets: [
-        "Diseño adaptable a diferentes dispositivos.",
-        "Navegación clara y sencilla.",
-        "Modo claro y oscuro para mayor comodidad visual."
-      ]
-    }
-  };
+  // 6. Servicios: carrusel, filtros y detalle inline
 
   const serviceSection = document.getElementById("servicios");
   const servicesTrack = document.getElementById("servicesTrack");
   const servicesGrid = document.getElementById("servicesGrid");
   const servicesViewport = document.getElementById("servicesViewport");
   const serviceCards = Array.from(servicesGrid?.querySelectorAll(".service-card") || []);
+  serviceCards.forEach((card) => card.setAttribute("aria-expanded", "false"));
   const serviceFilters = serviceSection?.querySelector(".service-filters");
   const filterButtons = Array.from(serviceFilters?.querySelectorAll(".service-filter") || []);
   const servicesViewToggle = document.getElementById("servicesViewToggle");
@@ -477,54 +426,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  const serviceModal = document.getElementById("serviceModal");
-  const serviceModalTag = document.getElementById("serviceModalTag");
-  const serviceModalTitle = document.getElementById("serviceModalTitle");
-  const serviceModalDesc = document.getElementById("serviceModalDesc");
-  const serviceModalBullets = document.getElementById("serviceModalBullets");
-  const closeServiceModal = document.getElementById("closeServiceModal");
-  const dismissServiceBtn = document.getElementById("dismissServiceBtn");
-
-  const openModal = (modal) => {
-    if (!modal) return;
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeModal = (modal) => {
-    if (!modal) return;
-    modal.hidden = true;
-    if (serviceModal?.hidden) {
-      document.body.style.overflow = "";
-    }
-  };
-
   servicesTrack?.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const card = target.closest(".service-card");
     if (!card || card.classList.contains("is-clone") || !servicesGrid?.contains(card)) return;
 
-    const key = card.getAttribute("data-service");
-    const data = key ? serviceDetails[key] : null;
-    if (!data) return;
-
-    serviceModalTag.textContent = data.tag;
-    serviceModalTitle.textContent = data.title;
-    serviceModalDesc.textContent = data.desc;
-    serviceModalBullets.innerHTML = "";
-    data.bullets.forEach((item) => {
-      const li = document.createElement("li");
-      li.textContent = item;
-      serviceModalBullets.appendChild(li);
-    });
-    openModal(serviceModal);
-  });
-
-  closeServiceModal?.addEventListener("click", () => closeModal(serviceModal));
-  dismissServiceBtn?.addEventListener("click", () => closeModal(serviceModal));
-  serviceModal?.addEventListener("click", (e) => {
-    if (e.target === serviceModal) closeModal(serviceModal);
+    const willOpen = !card.classList.contains("is-open");
+    card.classList.toggle("is-open", willOpen);
+    card.setAttribute("aria-expanded", String(willOpen));
   });
 
   // 7. Acordeón de Preguntas Frecuentes
@@ -544,11 +454,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Cerrar modales con tecla Escape
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (!serviceModal?.hidden) closeModal(serviceModal);
-    }
-  });
 
 });
