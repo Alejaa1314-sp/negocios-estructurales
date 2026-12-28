@@ -166,13 +166,10 @@ document.addEventListener("DOMContentLoaded", () => {
         indicators.push(indicator);
       }
 
-      const interval = 5000;
+      const interval = 8000;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const pauseReasons = new Set();
       let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
-      let remainingTime = interval;
-      let timerId = null;
-      let timerStartedAt = 0;
       let touchStartX = null;
 
       if (activeIndex < 0) activeIndex = 0;
@@ -198,16 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       };
 
-      const startTimer = () => {
-        if (isPaused() || timerId !== null) return;
-        aboutCarousel.classList.remove("is-paused");
-        timerStartedAt = performance.now();
-        timerId = window.setTimeout(() => {
-          timerId = null;
-          showSlide(activeIndex + 1);
-        }, remainingTime);
-      };
-
       const restartProgress = () => {
         indicators.forEach((indicator) => {
           indicator.classList.remove("is-animating");
@@ -226,46 +213,31 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutCarousel.classList.toggle("is-paused", isPaused());
       };
 
-      const resetTimer = () => {
-        if (timerId !== null) {
-          window.clearTimeout(timerId);
-          timerId = null;
-        }
-        remainingTime = interval;
-        restartProgress();
-        startTimer();
-      };
-
       const showSlide = (index) => {
         activeIndex = (index + slides.length) % slides.length;
         syncSlides();
-        resetTimer();
+        restartProgress();
       };
 
       const pauseFor = (reason) => {
         if (pauseReasons.has(reason)) return;
-        const wasPaused = isPaused();
         pauseReasons.add(reason);
-        if (wasPaused) return;
-
         aboutCarousel.classList.add("is-paused");
-        if (timerId !== null) {
-          window.clearTimeout(timerId);
-          timerId = null;
-          remainingTime = Math.max(
-            0,
-            remainingTime - (performance.now() - timerStartedAt)
-          );
-        }
       };
 
       const resumeFrom = (reason) => {
         pauseReasons.delete(reason);
-        if (!isPaused()) {
-          aboutCarousel.classList.remove("is-paused");
-          startTimer();
-        }
+        aboutCarousel.classList.toggle("is-paused", isPaused());
       };
+
+      indicators.forEach((indicator) => {
+        const progress = indicator.querySelector(".about-carousel-progress");
+        progress?.addEventListener("animationend", () => {
+          if (indicator.classList.contains("is-active")) {
+            showSlide(activeIndex + 1);
+          }
+        });
+      });
 
       previousButton.addEventListener("click", () => showSlide(activeIndex - 1));
       nextButton.addEventListener("click", () => showSlide(activeIndex + 1));
@@ -333,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       syncSlides();
-      resetTimer();
+      restartProgress();
     }
   }
 

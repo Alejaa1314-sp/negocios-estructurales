@@ -941,7 +941,7 @@ a {
 }
 
 .about-carousel-indicator.is-animating .about-carousel-progress {
-  animation: aboutCarouselProgress 5s linear forwards;
+  animation: aboutCarouselProgress 8s linear forwards;
 }
 
 .about-carousel.is-paused .about-carousel-indicator.is-animating .about-carousel-progress {
