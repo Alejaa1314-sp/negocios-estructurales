@@ -2061,6 +2061,20 @@ a {
   font-size: 0.88rem;
 }
 
+.footer-legal-links {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.footer-legal-links a {
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
 .location-section {
   padding: 2.75rem 0;
   border-top: 1px solid var(--border-color);

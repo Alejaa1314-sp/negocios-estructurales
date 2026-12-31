@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("nesas-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Política de privacidad y protección de datos de Negocios Estructurales S.A.S. (NESAS)." />
+  <meta name="robots" content="index, follow" />
+  <title>Privacidad y Protección de Datos | Negocios Estructurales S.A.S.</title>
+  <meta property="og:title" content="Privacidad y Protección de Datos | Negocios Estructurales S.A.S." />
+  <meta property="og:description" content="Conoce la política de privacidad del sitio web y los principios de protección de datos de NESAS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="img/favicon-nesas.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <style>
+    .privacy-header .header-inner {
+      min-height: 76px;
+      height: auto;
+      padding-block: 0.75rem;
+    }
+
+    .privacy-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .privacy-home-link,
+    .privacy-back-link {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 0.22em;
+    }
+
+    .privacy-home-link:hover,
+    .privacy-back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .privacy-main {
+      width: min(78ch, 90%);
+      margin-inline: auto;
+      padding-block: 7.5rem 4.5rem;
+      line-height: 1.65;
+    }
+
+    .privacy-intro {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .privacy-kicker {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .privacy-title {
+      margin-top: 0.55rem;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .privacy-subtitle {
+      max-width: 62ch;
+      margin-top: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .privacy-date {
+      display: block;
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .privacy-index {
+      margin-block: 1.75rem 2.25rem;
+      padding: 1.1rem 1.25rem;
+      border-left: 3px solid var(--color-primary);
+      background: var(--bg-alt);
+    }
+
+    .privacy-index strong {
+      display: block;
+      margin-bottom: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+    }
+
+    .privacy-index ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.15rem;
+      padding-left: 1.1rem;
+    }
+
+    .privacy-index a {
+      color: var(--text-secondary);
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 0.2em;
+    }
+
+    .privacy-section {
+      padding-block: 1.55rem;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 6rem;
+    }
+
+    .privacy-section h2 {
+      margin-bottom: 0.7rem;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .privacy-section p + p,
+    .privacy-section p + ul,
+    .privacy-section ul + p {
+      margin-top: 0.75rem;
+    }
+
+    .privacy-section ul {
+      padding-left: 1.35rem;
+    }
+
+    .privacy-section li + li {
+      margin-top: 0.35rem;
+    }
+
+    .privacy-bottom {
+      padding-top: 1.75rem;
+    }
+
+    .privacy-footer {
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 520px) {
+      .privacy-header .header-inner {
+        gap: 0.65rem;
+      }
+
+      .privacy-header .brand {
+        gap: 0.5rem;
+      }
+
+      .privacy-header .brand-sub {
+        font-size: 0.62rem;
+      }
+
+      .privacy-header-actions {
+        gap: 0.55rem;
+      }
+
+      .privacy-home-link {
+        max-width: 6.5rem;
+        font-size: 0.78rem;
+        line-height: 1.3;
+      }
+
+      .privacy-main {
+        padding-top: 6.75rem;
+      }
+
+      .privacy-index ul {
+        display: block;
+      }
+
+      .privacy-index li + li {
+        margin-top: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header privacy-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Volver al inicio de NESAS">
+        <span class="brand-logo-wrap">
+          <img src="img/logo-nesas-transparente.webp" alt="Logo NESAS" class="brand-logo logo-for-light" width="42" height="42" loading="eager" decoding="async" />
+          <img src="img/logo-nesas-oscuro-torre.webp" alt="Logo NESAS" class="brand-logo logo-for-dark" width="42" height="42" loading="eager" decoding="async" />
+        </span>
+        <span class="brand-copy">
+          <strong class="brand-name">NESAS</strong>
+          <span class="brand-sub">Negocios Estructurales S.A.S.</span>
+        </span>
+      </a>
+      <div class="privacy-header-actions">
+        <a class="privacy-home-link" href="index.html">Volver al inicio</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo claro y modo oscuro" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-main">
+    <header class="privacy-intro">
+      <span class="privacy-kicker">Negocios Estructurales S.A.S. (NESAS)</span>
+      <h1 class="privacy-title">Privacidad y Protección de Datos</h1>
+      <p class="privacy-subtitle">Información sobre el uso de este sitio y los principios aplicables al tratamiento de datos en nuestra operación.</p>
+      <time class="privacy-date" datetime="2026-12-31">Última actualización: 31 de diciembre de 2026</time>
+    </header>
+
+    <nav class="privacy-index" aria-label="Índice de la política">
+      <strong>En esta política</strong>
+      <ul>
+        <li><a href="#privacidad">Privacidad del sitio web</a></li>
+        <li><a href="#cookies">Cookies y almacenamiento local</a></li>
+        <li><a href="#proteccion-datos">Protección de datos en la operación</a></li>
+        <li><a href="#derechos">Derechos de los titulares</a></li>
+      </ul>
+    </nav>
+
+    <section class="privacy-section" id="responsable">
+      <h2>1. Identificación del responsable</h2>
+      <p>La responsable de esta política es Negocios Estructurales S.A.S. (NESAS), con sede oficial en Cra. 7 #32-29, Piso 30, Edificio Fénix Telesentinel, Bogotá, D.C., Colombia.</p>
+    </section>
+
+    <section class="privacy-section" id="privacidad">
+      <h2>2. Política de privacidad del sitio web</h2>
+      <p>Este portal es estrictamente informativo. No ofrece formularios de contacto ni creación de cuentas, no procesa pagos en línea y no realiza recolección activa de datos personales de quienes lo visitan.</p>
+      <p>La navegación por el sitio no requiere que el visitante entregue información personal a NESAS. Los datos técnicos que puedan generarse al solicitar recursos web se describen en la sección sobre cookies y almacenamiento local.</p>
+    </section>
+
+    <section class="privacy-section" id="cookies">
+      <h2>3. Cookies y almacenamiento local</h2>
+      <p>Este sitio no emplea cookies publicitarias ni cookies de seguimiento o analítica. Únicamente guarda en el almacenamiento local (<i>localStorage</i>) del navegador la preferencia de tema claro u oscuro, para conservarla en visitas posteriores. Esta preferencia permanece en el dispositivo del visitante y puede eliminarse desde la configuración del navegador.</p>
+      <p>El sitio se aloja como contenido estático en Render. Además, carga fuentes tipográficas desde Google Fonts. Al solicitar páginas, imágenes, hojas de estilo o fuentes, el alojamiento y los proveedores de esos recursos pueden procesar peticiones técnicas estándar del navegador, incluida la dirección IP y metadatos técnicos necesarios para responderlas. Este procesamiento técnico no equivale a una recolección activa de datos mediante el sitio.</p>
+    </section>
+
+    <section class="privacy-section" id="proteccion-datos">
+      <h2>4. Protección de datos en la operación</h2>
+      <p>En las operaciones de recuperación de cartera, NESAS aplica principios de confidencialidad, finalidad legítima, acceso restringido y seguridad de la información. Los datos se tratan en el marco de las funciones autorizadas y de las instrucciones y obligaciones aplicables a cada operación, procurando su protección y el respeto de los derechos de sus titulares.</p>
+      <p>El tratamiento se rige por la normativa aplicable en cada jurisdicción, incluyendo:</p>
+      <ul>
+        <li><strong>Colombia:</strong> Ley 1581 de 2012 y normativa reglamentaria.</li>
+        <li><strong>México:</strong> Ley Federal de Protección de Datos Personales en Posesión de los Particulares vigente.</li>
+        <li><strong>España:</strong> Reglamento General de Protección de Datos (RGPD) y Ley Orgánica de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section" id="derechos">
+      <h2>5. Derechos de los titulares</h2>
+      <p>De acuerdo con la legislación aplicable, los titulares pueden ejercer los derechos que correspondan, entre ellos consultar y acceder a sus datos, solicitar su rectificación o actualización, pedir su supresión o cancelación cuando proceda y oponerse a determinados tratamientos en los casos permitidos por la ley.</p>
+      <p>Para verificar o atender solicitudes relacionadas con obligaciones crediticias, el titular puede acudir a los canales oficiales de la entidad prestamista correspondiente o a los canales institucionales que NESAS disponga. La atención y el alcance de cada solicitud dependerán de la normativa aplicable, de la identidad y legitimación de quien la presenta, y de las competencias de cada entidad.</p>
+    </section>
+
+    <section class="privacy-section" id="vigencia">
+      <h2>6. Cambios y vigencia</h2>
+      <p>Esta política puede actualizarse cuando existan ajustes técnicos o normativos que lo hagan necesario. La versión publicada en este sitio informa sobre las prácticas descritas; el texto final para efectos legales queda sujeto a validación del área jurídica de la empresa.</p>
+    </section>
+
+    <div class="privacy-bottom">
+      <a class="privacy-back-link" href="index.html">Volver a la página principal</a>
+    </div>
+  </main>
+
+  <footer class="privacy-footer">
+    <div class="container">Negocios Estructurales S.A.S. · Bogotá, D.C.</div>
+  </footer>
+
+  <script src="js/main.js?v=6" defer></script>
+</body>
+</html>
