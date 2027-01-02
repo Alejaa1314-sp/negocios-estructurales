@@ -515,6 +515,10 @@ a {
   .hero {
     background-attachment: scroll;
   }
+
+  #empresas {
+    background-attachment: scroll;
+  }
 }
 
 .hero-eyebrow {
@@ -628,22 +632,43 @@ a {
 }
 
 .b2b-section {
+  position: relative;
   isolation: isolate;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  scroll-margin-top: 84px;
+  background-color: var(--bg-page);
+  background-image:
+    var(--hero-overlay),
+    url("../img/fondoindx_nesas.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] #empresas {
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.68) 18%, rgba(15, 23, 42, 0.64) 50%, rgba(15, 23, 42, 0.68) 82%, rgba(15, 23, 42, 0.94) 100%),
+    url("../img/fondoindx_nesas.webp");
+}
+
+[data-theme="light"] #empresas .b2b-header h2,
+[data-theme="light"] #empresas .b2b-header > p {
+  text-shadow: 0 1px 2px rgba(250, 252, 255, 0.7);
+}
+
+[data-theme="light"] #empresas .b2b-header > p {
+  color: #1E40AF;
 }
 
 .b2b-shell {
   width: min(1160px, 90%);
   margin-inline: auto;
   padding: clamp(2.5rem, 5vw, 4rem);
-  border: 1px solid rgba(30, 64, 175, 0.2);
+  border: none;
   border-radius: 28px;
-  background: linear-gradient(135deg, rgba(30, 64, 175, 0.075), rgba(8, 145, 178, 0.055) 65%, rgba(30, 64, 175, 0.035)), var(--bg-surface);
-  box-shadow: var(--shadow-md);
-}
-
-[data-theme="dark"] .b2b-shell {
-  border-color: rgba(96, 165, 250, 0.2);
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.11), rgba(86, 182, 194, 0.075) 65%, rgba(96, 165, 250, 0.045)), var(--bg-surface);
+  background: transparent;
+  box-shadow: none;
 }
 
 .b2b-header {
@@ -702,10 +727,26 @@ a {
 .b2b-card {
   min-width: 0;
   padding: clamp(1.25rem, 2.3vw, 1.8rem);
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 16px;
-  background: var(--bg-surface);
+  background: rgba(250, 252, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
+}
+
+#empresas .b2b-cta {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(250, 252, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] #empresas .b2b-card,
+[data-theme="dark"] #empresas .b2b-cta {
+  border-color: rgba(226, 232, 240, 0.14);
+  background: rgba(24, 34, 52, 0.78);
 }
 
 .b2b-card-heading {
@@ -780,9 +821,14 @@ a {
 .b2b-benefit {
   min-width: 0;
   padding: 0.9rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--bg-surface) 78%, var(--accent-tint));
+  background: rgba(250, 252, 255, 0.96);
+}
+
+[data-theme="dark"] #empresas .b2b-benefit {
+  border-color: rgba(226, 232, 240, 0.14);
+  background: rgba(15, 23, 42, 0.76);
 }
 
 .b2b-benefit h4 {
@@ -807,13 +853,18 @@ a {
 .b2b-chip-list li {
   max-width: 100%;
   padding: 0.42rem 0.7rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: var(--radius-pill);
-  background: var(--bg-alt);
+  background: rgba(230, 236, 242, 0.96);
   color: var(--text-secondary);
   font-size: 0.76rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] #empresas .b2b-chip-list li {
+  border-color: rgba(226, 232, 240, 0.14);
+  background: rgba(15, 23, 42, 0.76);
 }
 
 .b2b-card .b2b-note {
