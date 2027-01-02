@@ -561,18 +561,11 @@ a {
   font-size: clamp(1.05rem, 2vw, 1.24rem);
   color: var(--text-secondary);
   max-width: 48ch;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto;
 }
 
 [data-theme="light"] .hero-subtitle {
   text-shadow: 0 1px 14px rgba(244, 247, 250, 0.85);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.95rem;
 }
 
 .hero-scroll-wrap {
@@ -2762,10 +2755,6 @@ a {
   .kpi-item::before {
     right: 30%;
     left: 30%;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
   }
 
   .about-slide-copy,
