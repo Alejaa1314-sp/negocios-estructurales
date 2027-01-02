@@ -64,6 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const section = document.querySelector(href);
     return section ? [section] : [];
   });
+  const businessSection = document.getElementById("empresas");
+  if (businessSection) {
+    const faqIndex = sections.findIndex((section) => section.id === "faq");
+    sections.splice(faqIndex < 0 ? sections.length : faqIndex, 0, businessSection);
+  }
 
   if (sections.length) {
     let scrollSpyFrame = null;
