@@ -136,6 +136,10 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
+.operations-page main {
+  padding-top: 76px;
+}
+
 html,
 body {
   overflow-x: clip;

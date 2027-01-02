@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("nesas-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo operamos | Negocios Estructurales</title>
+  <meta name="description" content="Conoce la ruta de gestión de cartera de NESAS, con sede operativa en Bogotá, D.C., y campañas activas en México y España." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Cómo operamos | Negocios Estructurales" />
+  <meta property="og:description" content="Ruta de gestión de cartera desde Bogotá, D.C., con campañas activas en México y España." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="img/favicon-nesas.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <script src="js/scroll-animations.js?v=5" defer></script>
+</head>
+<body class="operations-page">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ir al inicio de NESAS">
+        <span class="brand-logo-wrap">
+          <img src="img/logo-nesas-transparente.webp" alt="Logo NESAS en azul sobre fondo claro" class="brand-logo logo-for-light" width="42" height="42" />
+          <img src="img/logo-nesas-oscuro-torre.webp" alt="Logo NESAS en tono claro sobre fondo oscuro" class="brand-logo logo-for-dark" width="42" height="42" />
+        </span>
+        <span class="brand-copy">
+          <strong class="brand-name">NESAS</strong>
+          <span class="brand-sub">Negocios Estructurales S.A.S.</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html#inicio" class="nav-link">Inicio</a>
+        <a href="index.html#nosotros" class="nav-link">Nosotros</a>
+        <a href="como-operamos.html" class="nav-link active" aria-current="page">Cómo operamos</a>
+        <a href="index.html#soluciones" class="nav-link">Soluciones</a>
+        <a href="index.html#faq" class="nav-link">Preguntas frecuentes</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo claro y modo oscuro" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section operations-section" id="como-operamos" aria-labelledby="operations-title">
+      <div class="container">
+        <header class="section-head operations-head">
+          <span class="section-kicker" data-reveal="hero-rise">Cómo operamos</span>
+          <h1 class="section-title" id="operations-title" data-reveal="hero-rise">Una ruta clara entre análisis, acuerdo y cierre</h1>
+        </header>
+
+        <div class="operations-map" data-reveal="zoom-soft" role="img" aria-label="Cobertura operativa desde Bogotá hacia México y España">
+          <svg class="operations-routes" viewBox="0 0 760 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="route-line-mx" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1E40AF" />
+                <stop offset="1" stop-color="#0E7490" />
+              </linearGradient>
+              <linearGradient id="route-line-es" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1E40AF" />
+                <stop offset="1" stop-color="#0E7490" />
+              </linearGradient>
+            </defs>
+            <path class="operations-route operations-route-mx" d="M380 240 C330 210 260 145 150 92" />
+            <path class="operations-route operations-route-es" d="M380 240 C430 210 500 145 610 92" />
+          </svg>
+
+          <div class="operation-node operation-node-mx">
+            <img src="img/bandera_MX.webp" alt="Bandera de México" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>México</strong>
+            <span>MX · Campaña activa</span>
+          </div>
+
+          <div class="operation-node operation-node-co">
+            <img src="img/bandera_CO.webp" alt="Bandera de Colombia" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>Bogotá, D.C.</strong>
+            <span>CO · Sede operativa</span>
+          </div>
+
+          <div class="operation-node operation-node-es">
+            <img src="img/bandera_ES.webp" alt="Bandera de España" width="80" height="80" loading="lazy" decoding="async" />
+            <strong>España</strong>
+            <span>ES · Campaña activa</span>
+          </div>
+        </div>
+
+        <div class="process-stage" data-reveal="stagger-up">
+          <h3 class="process-stage-title">Etapa 1 · Ruta de gestión</h3>
+          <ol class="process-grid">
+            <li><span>01</span><strong>Análisis del crédito</strong></li>
+            <li><span>02</span><strong>Validación legal</strong></li>
+            <li><span>03</span><strong>Contacto respetuoso</strong></li>
+            <li><span>04</span><strong>Revisión del saldo</strong></li>
+            <li><span>05</span><strong>Acuerdo de pago</strong></li>
+            <li><span>06</span><strong>Seguimiento y cierre</strong></li>
+          </ol>
+        </div>
+
+        <div class="process-stage" data-reveal="fade-right">
+          <h3 class="process-stage-title">Etapa 2 · Cobertura internacional</h3>
+          <div class="country-grid">
+            <article class="country-card">
+              <div class="country-heading">
+                <span class="country-flag" aria-label="México">MX</span>
+                <div><h4>México</h4><p>Campaña activa</p></div>
+              </div>
+              <p>Horarios locales · Trato cercano y claro · Protección de datos.</p>
+            </article>
+            <article class="country-card">
+              <div class="country-heading">
+                <span class="country-flag" aria-label="España">ES</span>
+                <div><h4>España</h4><p>Campaña activa</p></div>
+              </div>
+              <p>Huso horario europeo · Comunicación formal · Rigor normativo.</p>
+            </article>
+          </div>
+          <p class="operations-note">Operación centralizada en Bogotá, D.C., Colombia (CO), ajustada a las políticas de cada entidad y la normativa vigente en cada país.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Navegación relacionada">
+      <div class="container">
+        <div class="b2b-cta" data-reveal="zoom-soft">
+          <p>Conoce nuestras líneas especializadas para la gestión de cartera.</p>
+          <nav class="b2b-cta-links" aria-label="Navegación relacionada">
+            <a class="b2b-link-primary" href="index.html#soluciones">Ver soluciones <span aria-hidden="true">›</span></a>
+            <a class="b2b-link-secondary" href="index.html">← Volver al inicio</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top" data-reveal="stagger-up" style="--reveal-delay: 0ms">
+      <strong>Negocios Estructurales S.A.S.</strong>
+      <span>Bogotá, D.C.</span>
+      <p>Negocios Estructurales S.A.S. · Bogotá, D.C. ·  2026</p>
+      <nav class="footer-legal-links" aria-label="Información legal">
+        <a href="privacidad.html#privacidad">Política de privacidad</a>
+        <a href="privacidad.html#proteccion-datos">Protección de datos</a>
+        <a href="index.html#empresas">Empresas aliadas</a>
+      </nav>
+    </div>
+
+    <div class="watermark-wrap" aria-hidden="true" data-reveal="stagger-up" style="--reveal-delay: 120ms">
+      <span class="watermark-text">NESAS 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=8" defer></script>
+</body>
+</html>

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <script src="js/scroll-animations.js?v=5" defer></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#como-operamos" class="nav-link">Cómo operamos</a>
+        <a href="como-operamos.html" class="nav-link">Cómo operamos</a>
         <a href="#soluciones" class="nav-link">Soluciones</a>
         <a href="#faq" class="nav-link">Preguntas frecuentes</a>
       </nav>
@@ -87,7 +87,7 @@
         </p>
 
         <div class="hero-actions" data-reveal="hero-rise" style="--reveal-delay: 420ms">
-          <a href="#como-operamos" class="btn btn-primary">Ver cómo operamos</a>
+          <a href="como-operamos.html" class="btn btn-primary">Ver cómo operamos</a>
         </div>
       </div>
 
@@ -316,79 +316,90 @@
       </div>
     </section>
 
-    <section class="section operations-section" id="como-operamos" aria-labelledby="operations-title">
-      <div class="container">
-        <header class="section-head operations-head">
-          <span class="section-kicker" data-reveal="clip-up">Cómo operamos</span>
-          <h2 class="section-title" id="operations-title" data-reveal="rise-blur">Una ruta clara entre análisis, acuerdo y cierre</h2>
+    <section class="section b2b-section" id="empresas">
+      <div class="b2b-shell">
+        <header class="b2b-header">
+          <span class="b2b-badge" data-reveal="clip-up">Para empresas aliadas</span>
+          <h2 data-reveal="rise-blur">Respaldo especializado para tu cartera crediticia</h2>
+          <p data-reveal="rise-blur">Acompañamos a entidades financieras y prestamistas que buscan recuperar sus obligaciones con procesos ordenados, trato respetuoso y estricto cumplimiento legal.</p>
         </header>
 
-        <div class="operations-map" data-reveal="zoom-soft" role="img" aria-label="Cobertura operativa desde Bogotá hacia México y España">
-          <svg class="operations-routes" viewBox="0 0 760 300" aria-hidden="true">
-            <defs>
-              <linearGradient id="route-line-mx" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1E40AF" />
-                <stop offset="1" stop-color="#0E7490" />
-              </linearGradient>
-              <linearGradient id="route-line-es" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#1E40AF" />
-                <stop offset="1" stop-color="#0E7490" />
-              </linearGradient>
-            </defs>
-            <path class="operations-route operations-route-mx" d="M380 240 C330 210 260 145 150 92" />
-            <path class="operations-route operations-route-es" d="M380 240 C430 210 500 145 610 92" />
-          </svg>
+        <div class="b2b-main-grid">
+          <article class="b2b-card b2b-support-card" data-reveal="fade-left">
+            <div class="b2b-card-heading">
+              <span class="b2b-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="b2b-label">Acompañamiento</span>
+            </div>
+            <h3>Soporte y asesoría en cobranza</h3>
+            <p class="b2b-card-intro">Alineamos cada gestión con la etapa de mora, las políticas de la entidad y una comunicación responsable con el titular.</p>
+            <ul class="b2b-check-list">
+              <li>Criterios claros por etapa de mora para tomar decisiones informadas.</li>
+              <li>Guiones y protocolos orientados al respeto y la transparencia.</li>
+              <li>Trazabilidad documentada y validación normativa antes de cada gestión.</li>
+            </ul>
+          </article>
 
-          <div class="operation-node operation-node-mx">
-            <img src="img/bandera_MX.webp" alt="Bandera de México" width="80" height="80" loading="lazy" decoding="async" />
-            <strong>México</strong>
-            <span>MX · Campaña activa</span>
-          </div>
-
-          <div class="operation-node operation-node-co">
-            <img src="img/bandera_CO.webp" alt="Bandera de Colombia" width="80" height="80" loading="lazy" decoding="async" />
-            <strong>Bogotá, D.C.</strong>
-            <span>CO · Sede operativa</span>
-          </div>
-
-          <div class="operation-node operation-node-es">
-            <img src="img/bandera_ES.webp" alt="Bandera de España" width="80" height="80" loading="lazy" decoding="async" />
-            <strong>España</strong>
-            <span>ES · Campaña activa</span>
-          </div>
+          <article class="b2b-card b2b-value-card" data-reveal="fade-right">
+            <div class="b2b-card-heading">
+              <span class="b2b-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+                  <path d="M8 7h8M8 11h6"></path>
+                </svg>
+              </span>
+              <span class="b2b-label">Propuesta de valor</span>
+            </div>
+            <h3>Lo que aportamos como aliado</h3>
+            <div class="b2b-benefits-grid">
+              <div class="b2b-benefit"><h4>Equipo dedicado</h4><p>Operación enfocada exclusivamente en cartera, no campañas genéricas.</p></div>
+              <div class="b2b-benefit"><h4>Cuidado de marca</h4><p>Comunicación clara que protege la relación con cada titular.</p></div>
+              <div class="b2b-benefit"><h4>Alcance regional</h4><p>Gestión centralizada con operación activa para México y España.</p></div>
+              <div class="b2b-benefit"><h4>Control y orden</h4><p>Seguimiento estructurado y alineado con tus políticas internas.</p></div>
+            </div>
+          </article>
         </div>
 
-        <div class="process-stage">
-          <h3 class="process-stage-title">Etapa 1 · Ruta de gestión</h3>
-          <ol class="process-grid">
-            <li><span>01</span><strong>Análisis del crédito</strong></li>
-            <li><span>02</span><strong>Validación legal</strong></li>
-            <li><span>03</span><strong>Contacto respetuoso</strong></li>
-            <li><span>04</span><strong>Revisión del saldo</strong></li>
-            <li><span>05</span><strong>Acuerdo de pago</strong></li>
-            <li><span>06</span><strong>Seguimiento y cierre</strong></li>
-          </ol>
+        <div class="b2b-bottom-grid">
+          <article class="b2b-card b2b-portfolio-card" data-reveal="stagger-up">
+            <div class="b2b-card-heading">
+              <span class="b2b-label">Enfoque operativo</span>
+            </div>
+            <h3>Cartera de preferencia</h3>
+            <p class="b2b-card-intro">Nos especializamos en obligaciones crediticias otorgadas por entidades financieras y aliados de préstamo que requieren normalización ordenada y verificable.</p>
+            <ul class="b2b-chip-list" aria-label="Tipos de cartera y gestión">
+              <li>Préstamos de entidades financieras</li>
+              <li>Créditos de prestamistas aliados</li>
+              <li>Gestión preventiva</li>
+              <li>Mora administrativa</li>
+              <li>Acuerdos de pago estructurados</li>
+              <li>Campañas México y España</li>
+            </ul>
+            <p class="b2b-note">Nos adaptamos a los lineamientos y políticas vigentes de cada entidad aliada.</p>
+          </article>
+
+          <article class="b2b-card b2b-location-card" data-reveal="stagger-up">
+            <div class="b2b-card-heading">
+              <img class="b2b-flag" src="img/bandera_CO.webp" alt="" width="36" height="36" />
+              <span class="b2b-label">Sede principal</span>
+            </div>
+            <h3>Operación centralizada en Bogotá</h3>
+            <address class="b2b-address">Cra. 7 #32-29, Piso 30, Edificio Fénix Telesentinel, Bogotá, D.C., Colombia</address>
+            <p>Infraestructura operativa preparada para atender portafolios locales e internacionales con horarios ajustados a cada mercado.</p>
+          </article>
         </div>
 
-        <div class="process-stage">
-          <h3 class="process-stage-title">Etapa 2 · Cobertura internacional</h3>
-          <div class="country-grid">
-            <article class="country-card">
-              <div class="country-heading">
-                <span class="country-flag" aria-label="México">MX</span>
-                <div><h4>México</h4><p>Campaña activa</p></div>
-              </div>
-              <p>Horarios locales · Trato cercano y claro · Protección de datos.</p>
-            </article>
-            <article class="country-card">
-              <div class="country-heading">
-                <span class="country-flag" aria-label="España">ES</span>
-                <div><h4>España</h4><p>Campaña activa</p></div>
-              </div>
-              <p>Huso horario europeo · Comunicación formal · Rigor normativo.</p>
-            </article>
+        <div class="b2b-cta" data-reveal="zoom-soft">
+          <p>Conoce en detalle nuestra ruta operativa y cómo protegemos la información en cada país.</p>
+          <div class="b2b-cta-links">
+            <a class="b2b-link-primary" href="como-operamos.html">Ver cómo operamos <span aria-hidden="true">›</span></a>
+            <a class="b2b-link-secondary" href="privacidad.html#proteccion-datos">Protección de datos <span aria-hidden="true">›</span></a>
           </div>
-          <p class="operations-note">Operación centralizada en Bogotá, D.C., Colombia (CO), ajustada a las políticas de cada entidad y la normativa vigente en cada país.</p>
         </div>
       </div>
     </section>
@@ -493,94 +504,6 @@
       </div>
     </section>
 
-    <section class="section b2b-section" id="empresas">
-      <div class="b2b-shell">
-        <header class="b2b-header">
-          <span class="b2b-badge" data-reveal="clip-up">Para empresas aliadas</span>
-          <h2 data-reveal="rise-blur">Respaldo especializado para tu cartera crediticia</h2>
-          <p data-reveal="rise-blur">Acompañamos a entidades financieras y prestamistas que buscan recuperar sus obligaciones con procesos ordenados, trato respetuoso y estricto cumplimiento legal.</p>
-        </header>
-
-        <div class="b2b-main-grid">
-          <article class="b2b-card b2b-support-card" data-reveal="fade-left">
-            <div class="b2b-card-heading">
-              <span class="b2b-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-              </span>
-              <span class="b2b-label">Acompañamiento</span>
-            </div>
-            <h3>Soporte y asesoría en cobranza</h3>
-            <p class="b2b-card-intro">Alineamos cada gestión con la etapa de mora, las políticas de la entidad y una comunicación responsable con el titular.</p>
-            <ul class="b2b-check-list">
-              <li>Criterios claros por etapa de mora para tomar decisiones informadas.</li>
-              <li>Guiones y protocolos orientados al respeto y la transparencia.</li>
-              <li>Trazabilidad documentada y validación normativa antes de cada gestión.</li>
-            </ul>
-          </article>
-
-          <article class="b2b-card b2b-value-card" data-reveal="fade-right">
-            <div class="b2b-card-heading">
-              <span class="b2b-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
-                  <path d="M8 7h8M8 11h6"></path>
-                </svg>
-              </span>
-              <span class="b2b-label">Propuesta de valor</span>
-            </div>
-            <h3>Lo que aportamos como aliado</h3>
-            <div class="b2b-benefits-grid">
-              <div class="b2b-benefit"><h4>Equipo dedicado</h4><p>Operación enfocada exclusivamente en cartera, no campañas genéricas.</p></div>
-              <div class="b2b-benefit"><h4>Cuidado de marca</h4><p>Comunicación clara que protege la relación con cada titular.</p></div>
-              <div class="b2b-benefit"><h4>Alcance regional</h4><p>Gestión centralizada con operación activa para México y España.</p></div>
-              <div class="b2b-benefit"><h4>Control y orden</h4><p>Seguimiento estructurado y alineado con tus políticas internas.</p></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="b2b-bottom-grid">
-          <article class="b2b-card b2b-portfolio-card" data-reveal="stagger-up">
-            <div class="b2b-card-heading">
-              <span class="b2b-label">Enfoque operativo</span>
-            </div>
-            <h3>Cartera de preferencia</h3>
-            <p class="b2b-card-intro">Nos especializamos en obligaciones crediticias otorgadas por entidades financieras y aliados de préstamo que requieren normalización ordenada y verificable.</p>
-            <ul class="b2b-chip-list" aria-label="Tipos de cartera y gestión">
-              <li>Préstamos de entidades financieras</li>
-              <li>Créditos de prestamistas aliados</li>
-              <li>Gestión preventiva</li>
-              <li>Mora administrativa</li>
-              <li>Acuerdos de pago estructurados</li>
-              <li>Campañas México y España</li>
-            </ul>
-            <p class="b2b-note">Nos adaptamos a los lineamientos y políticas vigentes de cada entidad aliada.</p>
-          </article>
-
-          <article class="b2b-card b2b-location-card" data-reveal="stagger-up">
-            <div class="b2b-card-heading">
-              <img class="b2b-flag" src="img/bandera_CO.webp" alt="" width="36" height="36" />
-              <span class="b2b-label">Sede principal</span>
-            </div>
-            <h3>Operación centralizada en Bogotá</h3>
-            <address class="b2b-address">Cra. 7 #32-29, Piso 30, Edificio Fénix Telesentinel, Bogotá, D.C., Colombia</address>
-            <p>Infraestructura operativa preparada para atender portafolios locales e internacionales con horarios ajustados a cada mercado.</p>
-          </article>
-        </div>
-
-        <div class="b2b-cta" data-reveal="zoom-soft">
-          <p>Conoce en detalle nuestra ruta operativa y cómo protegemos la información en cada país.</p>
-          <div class="b2b-cta-links">
-            <a class="b2b-link-primary" href="#como-operamos">Ver cómo operamos <span aria-hidden="true">›</span></a>
-            <a class="b2b-link-secondary" href="privacidad.html#proteccion-datos">Protección de datos <span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 5. Preguntas frecuentes (Acordeón fluido) -->
     <section class="section" id="faq">
       <div class="container faq-wrap">
@@ -636,6 +559,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>

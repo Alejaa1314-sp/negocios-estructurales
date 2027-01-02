@@ -64,12 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const section = document.querySelector(href);
     return section ? [section] : [];
   });
-  const businessSection = document.getElementById("empresas");
-  if (businessSection) {
-    const faqIndex = sections.findIndex((section) => section.id === "faq");
-    sections.splice(faqIndex < 0 ? sections.length : faqIndex, 0, businessSection);
-  }
-
   if (sections.length) {
     let scrollSpyFrame = null;
 
@@ -331,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. Servicios: carrusel, filtros y detalle inline
 
-  const serviceSection = document.getElementById("servicios");
+  const serviceSection = document.getElementById("soluciones");
   const servicesTrack = document.getElementById("servicesTrack");
   const servicesGrid = document.getElementById("servicesGrid");
   const servicesViewport = document.getElementById("servicesViewport");
