@@ -64,6 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const section = document.querySelector(href);
     return section ? [section] : [];
   });
+  const businessSection = document.getElementById("empresas");
+  if (businessSection) {
+    const solutionsIndex = sections.findIndex((section) => section.id === "soluciones");
+    sections.splice(solutionsIndex < 0 ? sections.length : solutionsIndex, 0, businessSection);
+  }
   if (sections.length) {
     let scrollSpyFrame = null;
 
@@ -79,7 +84,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${activeSection.id}`);
+        const isActive = activeSection.id !== "empresas"
+          && link.getAttribute("href") === `#${activeSection.id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     };
 

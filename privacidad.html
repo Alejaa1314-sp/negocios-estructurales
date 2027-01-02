@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <style>
     .privacy-header .header-inner {
       min-height: 76px;
@@ -181,6 +181,7 @@
         max-width: 6.5rem;
         font-size: 0.78rem;
         line-height: 1.3;
+        display: none;
       }
 
       .privacy-main {
@@ -210,6 +211,12 @@
           <span class="brand-sub">Negocios Estructurales S.A.S.</span>
         </span>
       </a>
+        <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+          <a href="index.html#inicio" class="nav-link">Inicio</a>
+          <a href="index.html#nosotros" class="nav-link">Nosotros</a>
+          <a href="index.html#soluciones" class="nav-link">Soluciones</a>
+          <a href="index.html#faq" class="nav-link">Preguntas frecuentes</a>
+        </nav>
       <div class="privacy-header-actions">
         <a class="privacy-home-link" href="index.html">Volver al inicio</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo claro y modo oscuro" title="Cambiar tema">
@@ -220,6 +227,11 @@
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
@@ -291,6 +303,6 @@
     <div class="container">Negocios Estructurales S.A.S. · Bogotá, D.C.</div>
   </footer>
 
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>
