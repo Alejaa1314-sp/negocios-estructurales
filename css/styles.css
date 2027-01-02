@@ -2352,13 +2352,13 @@ a {
 }
 
 /* =====================================================================
-   FOOTER + MARCA DE AGUA "NESAS 2026"
+   FOOTER + MARCA DE AGUA "NESAS 2027"
    ===================================================================== */
 .site-footer {
   position: relative;
   background-color: var(--bg-page);
   border-top: 1px solid var(--border-color);
-  padding-top: 3.2rem;
+  padding-top: 2.5rem;
   overflow: hidden;
 }
 
@@ -2370,29 +2370,33 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
-  padding-bottom: 2.2rem;
+  padding-bottom: 1.8rem;
 }
 
-.footer-top strong {
+.footer-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-copy strong {
   font-family: var(--font-display);
   font-size: 0.96rem;
 }
 
-.footer-top span {
-  font-size: 0.88rem;
+.footer-copy p {
   color: var(--text-muted);
-}
-
-.footer-top p {
-  flex: 1 1 100%;
-  color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .footer-legal-links {
   display: flex;
-  flex: 1 1 100%;
+  flex: 0 1 auto;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.55rem 1.2rem;
   color: var(--text-muted);
   font-size: 0.86rem;
@@ -2401,29 +2405,6 @@ a {
 .footer-legal-links a {
   text-decoration-color: var(--border-strong);
   text-underline-offset: 0.2em;
-}
-
-.location-section {
-  padding: 2.75rem 0;
-  border-top: 1px solid var(--border-color);
-  background: var(--bg-alt);
-}
-
-.location-note {
-  padding: 1.25rem 1.5rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.location-note .section-kicker {
-  margin-bottom: 0.25rem;
-}
-
-.location-note p {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
 }
 
 .watermark-wrap {
@@ -2439,7 +2420,7 @@ a {
   display: inline-block;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.4rem, 15.2vw, 13.5rem);
+  font-size: clamp(3.3rem, 14.8vw, 13.5rem);
   letter-spacing: 0.04em;
   color: var(--watermark-color);
   -webkit-text-stroke: 1.2px var(--watermark-stroke);
@@ -2774,6 +2755,17 @@ a {
 
   .brand-sub {
     display: none;
+  }
+
+  .footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .footer-legal-links {
+    justify-content: flex-start;
   }
 }
 

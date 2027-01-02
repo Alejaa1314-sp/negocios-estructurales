@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
   <style>
     .privacy-header .header-inner {
       min-height: 76px;
@@ -52,7 +52,7 @@
     .privacy-main {
       width: min(78ch, 90%);
       margin-inline: auto;
-      padding-block: 7.5rem 4.5rem;
+      padding-block: 7.5rem 2.25rem;
       line-height: 1.65;
     }
 
@@ -150,14 +150,6 @@
 
     .privacy-bottom {
       padding-top: 1.75rem;
-    }
-
-    .privacy-footer {
-      padding-block: 1.5rem;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      text-align: center;
-      font-size: 0.88rem;
     }
 
     @media (max-width: 520px) {
@@ -299,8 +291,21 @@
     </div>
   </main>
 
-  <footer class="privacy-footer">
-    <div class="container">Negocios Estructurales S.A.S. · Bogotá, D.C.</div>
+  <footer class="site-footer">
+    <div class="container footer-top" data-reveal="stagger-up" style="--reveal-delay: 0ms">
+      <div class="footer-copy">
+        <strong>Negocios Estructurales S.A.S.</strong>
+        <p>Edificio Fénix Telesentinel · Cra. 7 #32-29, Piso 30, Bogotá, D.C.</p>
+      </div>
+      <nav class="footer-legal-links" aria-label="Información legal">
+        <a href="privacidad.html">Privacidad y protección de datos</a>
+        <a href="index.html">Inicio</a>
+      </nav>
+    </div>
+
+    <div class="watermark-wrap" aria-hidden="true" data-reveal="stagger-up" style="--reveal-delay: 120ms">
+      <span class="watermark-text">NESAS 2027</span>
+    </div>
   </footer>
 
   <script src="js/main.js?v=8" defer></script>
